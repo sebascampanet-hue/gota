@@ -26,9 +26,9 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 2
 .b3{background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:8px 10px;font-weight:600}
 input[type=text]{width:100%;min-height:54px;border:2px solid var(--linia);border-radius:12px;padding:8px 14px;font-size:19px;background:#fff;color:var(--tinta)}
 svg{display:block}
-.roba,.tela{background:#efe9dc url(lib/llengues.webp) center top/72px 90px}
-.roba{height:67px;flex:none;background-position:center -11px;box-shadow:inset 0 5px #fff,inset 0 -5px #fff}
-.tela{background-size:160px 200px}
+.roba,.tela{background:#efe9dc url(lib/llengues.webp) center top/90px 97px}
+.roba{height:70px;flex:none;background-position:center -1px;box-shadow:inset 0 5px #fff,inset 0 -5px #fff}
+.tela{background-size:260px 282px}
 
 /* marc */
 #app{min-height:100%;display:flex}
@@ -121,7 +121,7 @@ svg{display:block}
 
 /* mòbil */
 .mob{min-height:100dvh;display:flex;flex-direction:column;width:100%;background:var(--blau);color:#fff}
-.mob .roba{height:44px;background-size:48px 60px;background-position:center -8px}
+.mob .roba{height:48px;background-size:62px 67px;background-position:center 0}
 .mob .cos{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px 16px;width:100%;max-width:520px;margin:0 auto;justify-content:center}
 .mob h2{font-size:34px;overflow-wrap:anywhere}
 .mob label{font-weight:700;display:grid;gap:8px}
@@ -182,7 +182,7 @@ const catTag=c=>`<span class="cat" style="background:${CATS[c].c};color:${CATS[c
 const arc=(r0,r1,a0,a1)=>{const p=(r,a)=>{a*=Math.PI/180;return (Math.sin(a)*r).toFixed(1)+' '+(-Math.cos(a)*r).toFixed(1)};return `M${p(r0,a0)}L${p(r1,a0)}A${r1} ${r1} 0 0 1 ${p(r1,a1)}L${p(r0,a1)}${r0?`A${r0} ${r0} 0 0 0 ${p(r0,a0)}`:''}Z`};
 {
   let h='';
-  for(let i=0;i<6;i++)h+=`<clipPath id="tall${i}"><path d="${arc(0,95,i*60-29.2,i*60+29.2)}"/></clipPath><g id="porcio${i}" clip-path="url(#tall${i})"><image href="lib/ensaimada.webp" x="-84" y="-84" width="168" height="168"/></g>`;
+  for(let i=0;i<6;i++)h+=`<clipPath id="tall${i}"><path d="${arc(0,95,i*60-29.2,i*60+29.2)}"/></clipPath><g id="porcio${i}" clip-path="url(#tall${i})"><image href="lib/ensaimada.webp" x="-91" y="-91" width="182" height="182"/></g>`;
   // Mallorca en petit: silueta real de l'illa, amb la Serra de Tramuntana per cabellera
   h+=`<path id="illa" d="M57.7 -28.2Q58.6 -28.8 64.4 -25.8Q70.2 -22.9 72.6 -22.8Q75.0 -22.7 74.7 -20.5Q74.5 -18.2 73.7 -16.2Q73.0 -14.3 72.5 -10.7Q72.1 -7.2 70.4 -5.4Q68.7 -3.7 66.8 -2.2Q64.9 -0.8 65.4 1.8Q65.8 4.4 63.0 7.1Q60.1 9.8 57.5 13.1Q54.9 16.5 52.7 20.6Q50.5 24.6 49.8 29.5Q49.0 34.3 47.2 37.1Q45.3 40.0 43.1 42.3Q40.9 44.7 34.9 48.5Q28.9 52.3 26.4 54.5Q23.8 56.7 22.3 58.3Q20.8 59.9 18.2 57.1Q15.5 54.3 13.6 53.2Q11.8 52.1 11.0 49.4Q10.3 46.7 8.1 45.4Q5.9 44.1 3.5 44.4Q1.1 44.7 -5.3 44.4Q-11.8 44.1 -14.2 43.0Q-16.6 41.9 -18.2 39.8Q-19.9 37.7 -20.6 33.1Q-21.4 28.4 -22.3 26.3Q-23.2 24.3 -22.0 22.1Q-20.8 20.0 -23.5 16.4Q-26.2 12.9 -28.5 11.6Q-30.9 10.3 -34.1 10.3Q-37.2 10.3 -41.5 12.6Q-45.7 14.9 -47.4 18.3Q-49.2 21.7 -50.6 23.4Q-52.0 25.1 -55.1 23.1Q-58.2 21.2 -59.7 17.6Q-61.2 14.1 -64.8 15.1Q-68.3 16.2 -70.0 14.3Q-71.7 12.4 -73.3 9.8Q-75.0 7.3 -74.5 4.3Q-74.1 1.3 -69.3 -1.8Q-64.5 -4.9 -61.8 -6.0Q-59.2 -7.2 -55.8 -10.7Q-52.5 -14.3 -50.3 -14.9Q-48.1 -15.6 -45.7 -16.9Q-43.3 -18.2 -41.2 -20.5Q-39.1 -22.7 -37.9 -24.6Q-36.7 -26.5 -34.0 -28.0Q-31.3 -29.5 -29.5 -31.6Q-27.6 -33.8 -24.7 -35.3Q-21.8 -36.9 -20.1 -38.3Q-18.4 -39.8 -16.5 -40.9Q-14.6 -41.9 -12.4 -42.8Q-10.3 -43.6 -7.7 -44.7Q-5.0 -45.7 -1.2 -48.5Q2.6 -51.2 4.8 -51.6Q7.0 -52.1 10.6 -52.5Q14.2 -52.9 18.0 -53.8Q21.8 -54.7 28.7 -57.6Q35.7 -60.5 37.9 -59.4Q40.0 -58.3 37.1 -56.7Q34.3 -55.0 31.4 -53.3Q28.5 -51.6 26.4 -48.5Q24.2 -45.3 26.6 -44.9Q28.9 -44.5 34.0 -45.9Q39.1 -47.4 38.3 -45.3Q37.6 -43.1 35.7 -41.2Q33.7 -39.3 31.6 -38.7Q29.5 -38.1 29.0 -35.6Q28.5 -33.1 30.9 -29.6Q33.3 -26.2 35.5 -24.9Q37.6 -23.6 44.1 -23.1Q50.5 -22.7 53.6 -25.1Q56.8 -27.6 57.7 -28.2Z"/><clipPath id="illaclip"><use href="#illa"/></clipPath>
   <g id="cosilla" stroke-linejoin="round"><use href="#illa" fill="#0b2f60" stroke="#0b2f60" stroke-width="13"/><use href="#illa" fill="#f7dfa8" stroke="#f7dfa8" stroke-width="7"/><use href="#illa" fill="#74c365"/>
