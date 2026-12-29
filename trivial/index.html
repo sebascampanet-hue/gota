@@ -26,7 +26,9 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 2
 .b3{background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:8px 10px;font-weight:600}
 input[type=text]{width:100%;min-height:54px;border:2px solid var(--linia);border-radius:12px;padding:8px 14px;font-size:19px;background:#fff;color:var(--tinta)}
 svg{display:block}
-.roba{height:44px;flex:none;background-size:88px 44px;background-repeat:repeat-x}
+.roba,.tela{background:#efe9dc url(lib/llengues.webp) center top/72px 90px}
+.roba{height:67px;flex:none;background-position:center -11px;box-shadow:inset 0 5px #fff,inset 0 -5px #fff}
+.tela{background-size:160px 200px}
 
 /* marc */
 #app{min-height:100%;display:flex}
@@ -40,13 +42,17 @@ svg{display:block}
 .avis{background:#ffd45c;color:#3a2a00;padding:10px 18px;font-weight:600;text-align:center}
 
 /* inici */
-.inici{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,64px);align-items:center}
-.inici h1{font-size:clamp(38px,6vw,88px)}
-.inici p{font-size:clamp(17px,1.5vw,22px);margin:18px 0 26px;max-width:32em}
+.inici{flex:1;display:grid;grid-template-columns:1fr 1fr}
+.inici .txt{padding:clamp(20px,4vw,72px);align-self:center}
+.inici .lema{display:flex;align-items:center;gap:clamp(10px,1.6vw,26px)}
+.inici .lema svg{flex:none;width:clamp(110px,15vw,230px)}
+.inici h1{font-size:clamp(34px,4.6vw,76px)}
+.inici p{font-size:clamp(17px,1.5vw,22px);margin:22px 0 26px;max-width:32em}
 .inici .fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .inici form{display:flex;gap:10px;margin-top:26px;max-width:360px}
-.inici form input{text-transform:uppercase;letter-spacing:.12em}
-.inici svg{width:100%;max-width:560px;margin:auto}
+.inici form button{flex:none}.inici form input{text-transform:uppercase;letter-spacing:.12em}
+.inici .tela{display:grid;place-items:center;padding:clamp(16px,3vw,48px);box-shadow:inset 10px 0 #fff}
+.inici .tela svg{width:min(100%,84vh,680px);filter:drop-shadow(0 12px 14px rgba(11,47,96,.45))}
 
 /* sala */
 .sala{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:clamp(20px,3.4vw,56px);align-items:start}
@@ -55,6 +61,7 @@ svg{display:block}
 .qr .codi{font:400 clamp(44px,5vw,72px)/1 Bagel,sans-serif;color:var(--blau);letter-spacing:.06em;margin-top:6px}
 .qr .url{font-size:15px;overflow-wrap:anywhere;margin-top:8px}
 .sala h2{font-size:clamp(28px,3.4vw,50px)}
+.mascota{display:block}.sala .hd{display:flex;align-items:center;gap:18px}.sala .hd svg{width:clamp(110px,11vw,170px);flex:none}.rank .hd{display:flex;align-items:center;gap:18px}.rank .hd svg{width:clamp(110px,13vw,200px);flex:none}.mob .mascota{width:min(210px,60%);margin:0 auto}.mob .meu+.mascota{width:130px}
 .fitxes{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px;min-height:52px;align-content:flex-start}
 .fitxa{background:var(--fosc);border-radius:99px;padding:8px 18px;font-weight:700;font-size:clamp(17px,1.5vw,22px);display:flex;gap:8px;align-items:center;max-width:100%;overflow-wrap:anywhere}
 .fitxa button{min-height:0;padding:0 4px;background:none;color:#a9c4e8;font-size:20px;line-height:1}
@@ -67,11 +74,12 @@ svg{display:block}
 
 /* girar */
 .gira{display:grid;justify-items:center;gap:18px;text-align:center}
-.gira .roda{position:relative;width:min(62vh,80vw,640px)}
-.gira .agulla{position:absolute;left:50%;top:-14px;margin-left:-20px;border:20px solid transparent;border-top:38px solid #fff;border-bottom:0;z-index:2;filter:drop-shadow(0 3px 0 #0b2f60)}
+#gran main.tela{max-width:none;margin:12px 0 0}#gran main.tela+.roba{display:none}
+.gira .roda{margin-top:16px;position:relative;filter:drop-shadow(0 12px 14px rgba(11,47,96,.45));width:min(56vh,80vw,640px)}
+.gira .agulla{position:absolute;left:50%;top:-14px;margin-left:-20px;border:20px solid transparent;border-top:38px solid #c93a24;border-bottom:0;z-index:2;filter:drop-shadow(0 0 0 #fff)}
 .gira .disc{transition:transform 3.6s cubic-bezier(.12,.7,.1,1)}
 .gira h2{font-size:clamp(32px,5vw,70px);min-height:1.1em}
-.gira h2 span{display:inline-block;padding:.12em .5em .16em;border-radius:.4em}
+.gira h2 span{display:inline-block;background:var(--blau);box-shadow:0 0 0 6px #fff;padding:.12em .5em .16em;border-radius:.4em}
 
 /* pregunta */
 .preg{display:grid;gap:clamp(14px,2.2vh,28px)}
@@ -108,12 +116,12 @@ svg{display:block}
 /* final */
 .final{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,64px);align-items:center}
 .final svg.gros{width:100%;max-width:520px;margin:auto}
-.final h2{font-size:clamp(40px,6vw,92px);overflow-wrap:anywhere}
+.final h2{font-size:clamp(34px,4.4vw,80px);overflow-wrap:anywhere}#app.prova .final h2{font-size:clamp(30px,3vw,54px)}
 .final .sub{font-size:clamp(18px,1.8vw,28px);margin:10px 0 22px}
 
 /* mòbil */
 .mob{min-height:100dvh;display:flex;flex-direction:column;width:100%;background:var(--blau);color:#fff}
-.mob .roba{height:26px;background-size:52px 26px}
+.mob .roba{height:44px;background-size:48px 60px;background-position:center -8px}
 .mob .cos{flex:1;display:flex;flex-direction:column;gap:14px;padding:18px 16px;width:100%;max-width:520px;margin:0 auto;justify-content:center}
 .mob h2{font-size:34px;overflow-wrap:anywhere}
 .mob label{font-weight:700;display:grid;gap:8px}
@@ -124,7 +132,7 @@ svg{display:block}
 .mob .op:disabled{cursor:default;color:var(--tinta)}
 .mob .q{font-size:23px;font-family:Bagel,sans-serif;font-weight:400;line-height:1.12}
 .mob .cap{font-size:16px}
-.mob .meu{width:min(230px,56%);margin:0 auto}
+.mob .meu{width:min(200px,50%);margin:0 auto}
 .mob .trieq{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
 .mob .trieq legend{font-weight:700;margin-bottom:8px}
 .mob .trieq button{background:var(--roba);color:var(--tinta);padding:10px;line-height:1.15}
@@ -134,7 +142,7 @@ svg{display:block}
 .mob .c{text-align:center}
 
 @media(max-width:1000px){#app.prova{flex-direction:column}#mobilprova{width:100%}}
-@media(max-width:860px){.inici,.sala,.res,.final{grid-template-columns:1fr}.inici svg{max-width:300px;order:-1}.qr{max-width:400px;width:100%;margin:auto}.final svg.gros{max-width:280px}#gran main{justify-content:flex-start}}
+@media(max-width:860px){.inici,.sala,.res,.final{grid-template-columns:1fr}.inici .tela{box-shadow:inset 0 8px #fff}.inici .tela svg{max-width:340px}.qr{max-width:400px;width:100%;margin:auto}.final svg.gros{max-width:280px}#gran main{justify-content:flex-start}}
 @media(max-width:560px){#gran .preg .ops{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.gira .disc,.temps i{transition:none}}
 </style>
@@ -171,24 +179,29 @@ const cau={get(k){try{return JSON.parse(localStorage.getItem('tme_'+k))}catch{re
 const catTag=c=>`<span class="cat" style="background:${CATS[c].c};color:${CATS[c].t}">${CATS[c].n}</span>`;
 
 /* ---------- dibuixos: l'ensaïmada i la roba de llengües ---------- */
-const espiral=gir=>{let d='';for(let a=0;a<=Math.PI*2*5;a+=.12){const r=3+a*3.15,b=a+gir;d+=(d?'L':'M')+(Math.sin(b)*r).toFixed(1)+' '+(-Math.cos(b)*r).toFixed(1)}return d};
+const arc=(r0,r1,a0,a1)=>{const p=(r,a)=>{a*=Math.PI/180;return (Math.sin(a)*r).toFixed(1)+' '+(-Math.cos(a)*r).toFixed(1)};return `M${p(r0,a0)}L${p(r1,a0)}A${r1} ${r1} 0 0 1 ${p(r1,a1)}L${p(r0,a1)}${r0?`A${r0} ${r0} 0 0 0 ${p(r0,a0)}`:''}Z`};
 {
-  const e=espiral(0);let sucre='';
-  for(let i=0;i<150;i++){const a=Math.random()*6.283,r=6+Math.random()*78;sucre+=`<circle cx="${(Math.sin(a)*r).toFixed(1)}" cy="${(-Math.cos(a)*r).toFixed(1)}" r="${(.5+Math.random()*1.1).toFixed(1)}"/>`}
-  let h=`<g id="massa" fill="none" stroke-linecap="round"><circle r="89" fill="#a5611f"/><path d="${e}" stroke="#8a4c15" stroke-width="19.5"/><path d="${e}" stroke="#e8ae58" stroke-width="16.5"/><path d="${e}" stroke="#f6cf8b" stroke-width="6" transform="translate(-1.6 -2)"/></g><g id="sucre" fill="#fff" opacity=".9">${sucre}</g><path id="glas" d="${e}" fill="none" stroke-width="10.5" stroke-linecap="round"/>`;
-  for(let i=0;i<6;i++){const p=a=>{const r=a*Math.PI/180;return (Math.sin(r)*89).toFixed(1)+" "+(-Math.cos(r)*89).toFixed(1)};
-    h+=`<clipPath id="tall${i}"><path d="M0 0L${p(i*60-29)}A89 89 0 0 1 ${p(i*60+29)}Z"/></clipPath><g id="porcio${i}" clip-path="url(#tall${i})"><use href="#massa"/><use href="#glas" stroke="${CATS[i].c}"/><use href="#sucre"/></g>`}
+  let h='';
+  for(let i=0;i<6;i++)h+=`<clipPath id="tall${i}"><path d="${arc(0,95,i*60-29.2,i*60+29.2)}"/></clipPath><g id="porcio${i}" clip-path="url(#tall${i})"><image href="lib/ensaimada.webp" x="-84" y="-84" width="168" height="168"/></g>`;
+  // Mallorca en petit: silueta real de l'illa, amb la Serra de Tramuntana per cabellera
+  h+=`<path id="illa" d="M57.7 -28.2Q58.6 -28.8 64.4 -25.8Q70.2 -22.9 72.6 -22.8Q75.0 -22.7 74.7 -20.5Q74.5 -18.2 73.7 -16.2Q73.0 -14.3 72.5 -10.7Q72.1 -7.2 70.4 -5.4Q68.7 -3.7 66.8 -2.2Q64.9 -0.8 65.4 1.8Q65.8 4.4 63.0 7.1Q60.1 9.8 57.5 13.1Q54.9 16.5 52.7 20.6Q50.5 24.6 49.8 29.5Q49.0 34.3 47.2 37.1Q45.3 40.0 43.1 42.3Q40.9 44.7 34.9 48.5Q28.9 52.3 26.4 54.5Q23.8 56.7 22.3 58.3Q20.8 59.9 18.2 57.1Q15.5 54.3 13.6 53.2Q11.8 52.1 11.0 49.4Q10.3 46.7 8.1 45.4Q5.9 44.1 3.5 44.4Q1.1 44.7 -5.3 44.4Q-11.8 44.1 -14.2 43.0Q-16.6 41.9 -18.2 39.8Q-19.9 37.7 -20.6 33.1Q-21.4 28.4 -22.3 26.3Q-23.2 24.3 -22.0 22.1Q-20.8 20.0 -23.5 16.4Q-26.2 12.9 -28.5 11.6Q-30.9 10.3 -34.1 10.3Q-37.2 10.3 -41.5 12.6Q-45.7 14.9 -47.4 18.3Q-49.2 21.7 -50.6 23.4Q-52.0 25.1 -55.1 23.1Q-58.2 21.2 -59.7 17.6Q-61.2 14.1 -64.8 15.1Q-68.3 16.2 -70.0 14.3Q-71.7 12.4 -73.3 9.8Q-75.0 7.3 -74.5 4.3Q-74.1 1.3 -69.3 -1.8Q-64.5 -4.9 -61.8 -6.0Q-59.2 -7.2 -55.8 -10.7Q-52.5 -14.3 -50.3 -14.9Q-48.1 -15.6 -45.7 -16.9Q-43.3 -18.2 -41.2 -20.5Q-39.1 -22.7 -37.9 -24.6Q-36.7 -26.5 -34.0 -28.0Q-31.3 -29.5 -29.5 -31.6Q-27.6 -33.8 -24.7 -35.3Q-21.8 -36.9 -20.1 -38.3Q-18.4 -39.8 -16.5 -40.9Q-14.6 -41.9 -12.4 -42.8Q-10.3 -43.6 -7.7 -44.7Q-5.0 -45.7 -1.2 -48.5Q2.6 -51.2 4.8 -51.6Q7.0 -52.1 10.6 -52.5Q14.2 -52.9 18.0 -53.8Q21.8 -54.7 28.7 -57.6Q35.7 -60.5 37.9 -59.4Q40.0 -58.3 37.1 -56.7Q34.3 -55.0 31.4 -53.3Q28.5 -51.6 26.4 -48.5Q24.2 -45.3 26.6 -44.9Q28.9 -44.5 34.0 -45.9Q39.1 -47.4 38.3 -45.3Q37.6 -43.1 35.7 -41.2Q33.7 -39.3 31.6 -38.7Q29.5 -38.1 29.0 -35.6Q28.5 -33.1 30.9 -29.6Q33.3 -26.2 35.5 -24.9Q37.6 -23.6 44.1 -23.1Q50.5 -22.7 53.6 -25.1Q56.8 -27.6 57.7 -28.2Z"/><clipPath id="illaclip"><use href="#illa"/></clipPath>
+  <g id="cosilla" stroke-linejoin="round"><use href="#illa" fill="#0b2f60" stroke="#0b2f60" stroke-width="13"/><use href="#illa" fill="#f7dfa8" stroke="#f7dfa8" stroke-width="7"/><use href="#illa" fill="#74c365"/>
+  <g clip-path="url(#illaclip)"><use href="#illa" fill="none" stroke="#5aa94e" stroke-width="7" transform="translate(-2 -3)"/><g fill="#3d8a48" stroke="#2c6d3a" stroke-width="1.5"><path d="M-78 8l12-19 9 12 10-20 11 13 9-21 12 12 9-19 12 11 8-15 13 12 8-9 10 14-9-34-120 20z"/></g></g>
+  <g fill="#fff"><path d="M-47 -19l4 5-4 2-4-1zM-27 -27l5 6-5 2-4-2zM-6 -34l5 5-5 3-4-2z"/></g></g>`;
   $('#defs').innerHTML=h;
 }
-const ensaimada=(w,need=1,cls='')=>{let h='';for(let i=0;i<6;i++){const v=w?Math.min(1,(w[i]||0)/need):1,a=i*Math.PI/3,x=Math.sin(a)*4,y=-Math.cos(a)*4;
-  h+=v>=1?`<use href="#porcio${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}"/>`:v>0?`<use href="#porcio${i}" opacity=".45" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(.72)"/>`:`<circle cx="${(Math.sin(a)*56).toFixed(1)}" cy="${(-Math.cos(a)*56).toFixed(1)}" r="9" fill="${CATS[i].c}"/>`}
+const ensaimada=(w,need=1,cls='')=>{let h='';for(let i=0;i<6;i++){const v=w?Math.min(1,(w[i]||0)/need):1,a=i*Math.PI/3,x=(Math.sin(a)*3).toFixed(1),y=(-Math.cos(a)*3).toFixed(1);
+  h+=`<path d="${arc(0,103,i*60-30,i*60+30)}" fill="${CATS[i].c}" opacity="${v>=1?1:.55}"/>`+(v>=1?'':`<path d="${arc(0,89,i*60-30,i*60+30)}" fill="#fff"/>`)+(v>=1?`<use href="#porcio${i}" x="${x}" y="${y}"/>`:v>0?`<use href="#porcio${i}" transform="translate(${x} ${y}) scale(${.45+.35*v})"/>`:'')}
   const n=w?w.filter(x=>x>=need).length:6;
-  return `<svg class="${cls}" viewBox="-108 -108 216 216" role="img" aria-label="Ensaïmada amb ${n} de 6 porcions"><circle r="106" fill="#fff"/><circle r="97" fill="#e3ebf5"/>${h}</svg>`};
-{
-  let r='';const barres=(cx,am,col)=>{for(let y=0;y<44;y+=2){const k=1-Math.abs(y-21)/22,w=am*k+((y*7)%5)-2;if(w>0)r+=`<rect x="${(cx-w/2).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="2" fill="${col}"/>`}};
-  barres(22,40,'#fff');barres(22,24,'#134a8e');barres(22,9,'#fff');barres(66,40,'#fff');barres(66,24,'#c93a24');barres(66,9,'#fff');
-  const s=document.createElement('style');s.textContent=`.roba{background-color:#0b2f60;background-image:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 44" shape-rendering="crispEdges">${r}</svg>`)}")}`;document.head.append(s);
-}
+  return `<svg class="${cls}" viewBox="-108 -108 216 216" role="img" aria-label="Ensaïmada amb ${n} de 6 porcions"><circle r="107" fill="#fff"/>${h}</svg>`};
+// La mascota. cara: 'hola' | 'festa' | 'trista'
+const mascota=(cara='hola',cls='mascota')=>{
+  const L='fill="none" stroke="#0b2f60" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"',ma=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#0b2f60" stroke-width="4"/>`;
+  const b={hola:`<path ${L} d="M66 6Q88 0 90 -24"/>${ma(91,-31)}<path ${L} d="M-60 22Q-86 30 -84 50"/>${ma(-84,55)}`,festa:`<path ${L} d="M66 4Q90 -8 88 -36"/>${ma(88,-43)}<path ${L} d="M-62 14Q-90 2 -88 -26"/>${ma(-88,-33)}`,trista:`<path ${L} d="M64 14Q82 28 78 50"/>${ma(78,56)}<path ${L} d="M-58 22Q-80 34 -76 54"/>${ma(-76,60)}`}[cara];
+  const ull=x=>cara==='festa'?`<path ${L} stroke-width="5" d="M${x-9} 7q9 -13 18 0"/>`:`<ellipse cx="${x}" cy="3" rx="9.5" ry="11.5" fill="#fff" stroke="#0b2f60" stroke-width="3"/><circle cx="${x+(cara==='trista'?0:2)}" cy="${cara==='trista'?8:4}" r="5.4" fill="#0b2f60"/><circle cx="${x+4}" cy="${cara==='trista'?5:1}" r="2" fill="#fff"/>`;
+  const boca=cara==='trista'?`<path ${L} stroke-width="4.5" d="M-6 32q9 -10 18 0"/>`:`<path d="M-11 20Q3 25 17 20Q15 38 3 38T-11 20Z" fill="#8b2314" stroke="#0b2f60" stroke-width="3.5" stroke-linejoin="round"/><path d="M-4 33Q3 27 11 33Q7 37 3 37T-4 33Z" fill="#f58b7c"/>`;
+  const cama=x=>`<path ${L} d="M${x} 50V78"/><path d="M${x-9} 84q0 -9 9 -9h5q10 1 11 9z" fill="#c93a24" stroke="#0b2f60" stroke-width="4" stroke-linejoin="round"/>`;
+  return `<svg class="${cls}" viewBox="-104 -76 208 168" role="img" aria-label="La mascota: Mallorca en petit">${cama(-14)}${cama(24)}${b}<use href="#cosilla"/>${ull(-17)}${ull(22)}<g fill="#f58b7c" opacity=".75"><ellipse cx="-33" cy="19" rx="7" ry="4.5"/><ellipse cx="39" cy="19" rx="7" ry="4.5"/></g>${boca}</svg>`};
 const ROBA='<div class="roba" aria-hidden="true"></div>';
 
 /* ---------- so ---------- */
@@ -229,12 +242,12 @@ const gran=$('#gran');let H=null;
 function inici(){
   H?.tanca();H=null;$('#mobilprova').hidden=true;$('#app').className='';
   const vell=!enClaude&&cau.get('partida');
-  gran.innerHTML=`${enClaude?'<div class="avis">Això és la vista prèvia. Aquí s\'hi juga amb jugadors de mostra: els mòbils de veres hi entraran a la web pública.</div>':''}${ROBA}<main><div class="inici"><div>
-    <h1>Trivial de s'Ensaïmada</h1>
+  gran.innerHTML=`${enClaude?'<div class="avis">Això és la vista prèvia. Aquí s\'hi juga amb jugadors de mostra: els mòbils de veres hi entraran a la web pública.</div>':''}<div class="inici"><div class="txt">
+    <div class="lema">${mascota()}<h1>Trivial de s'Ensaïmada</h1></div>
     <p>Sis temes, sis porcions. Contestau tots alhora des del mòbil. Guanya qui completa primer l'ensaïmada.</p>
     <div class="fila">${enClaude?'':'<button class="b1" id="crea">Crea una partida</button>'}<button class="${enClaude?'b1':'b2'}" id="prova">${enClaude?'Juga una partida de prova':'Prova-ho sense mòbils'}</button>${vell?'<button class="b3" id="segueix">Continua la partida '+esc(vell.codi)+'</button>':''}</div>
     ${enClaude?'':'<form id="entra"><input type="text" id="codi" aria-label="Codi de la partida" placeholder="Codi" maxlength="5" autocomplete="off" autocapitalize="characters"><button class="b2">Entra</button></form>'}
-  </div>${ensaimada(null)}</div></main>${ROBA}`;
+  </div><div class="tela">${ensaimada(null)}</div></div>`;
   $('#crea')&&($('#crea').onclick=()=>{so.obre();partida()});
   $('#prova').onclick=()=>{so.obre();partida(null,true)};
   $('#segueix')&&($('#segueix').onclick=()=>{so.obre();partida(vell)});
@@ -304,7 +317,7 @@ function partida(desada,prova){
     if(!prova){const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
     const sel=(id,l,v,os)=>`<label>${l}<select id="${id}">${os.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select></label>`;
     marc(`<div class="sala"><div class="qr">${prova?ensaimada(null)+'<div class="codi">PROVA</div><p class="url">A la partida de veres, aquí hi ha el QR i el codi.</p>':qr+`<div class="codi">${G.codi}</div><p class="url">Escaneja el QR, o entra a<br><b>${esc(base.replace(/^https?:\/\//,''))}</b><br>i posa-hi el codi</p>`}</div>
-      <div><h2 id="quants"></h2><div id="fitxes"></div>
+      <div><div class="hd">${mascota()}<h2 id="quants"></h2></div><div id="fitxes"></div>
       <div class="opc">${sel('mode','Com jugau?',G.cfg.mode,[['ind','Cadascú pel seu compte'],['eq','Per equips']])}
       ${sel('neq','Quants equips?',G.cfg.eq,[2,3,4,5,6,7,8].map(n=>[n,n+' equips']))}
       ${sel('need','Quant ha de durar?',G.cfg.need,[[1,'Curta: 1 encert per porció'],[2,'Normal: 2 encerts per porció'],[3,'Llarga: 3 encerts per porció']])}
@@ -341,7 +354,7 @@ function partida(desada,prova){
   function gira(){
     atura();if(!G.repren){G.ronda++;G.q=triaPregunta()}G.repren=0;G.ans={};G.fase='g';
     const c=G.q.cat;
-    marc(`<div class="gira"><div class="roda"><div class="agulla"></div><div class="disc">${ensaimada(null)}</div></div><h2 id="tema">Què tocarà?</h2></div>`);
+    marc(`<div class="gira"><div class="roda"><div class="agulla"></div><div class="disc">${ensaimada(null)}</div></div><h2 id="tema"><span>Què tocarà?</span></h2></div>`);$('#gran main').className='tela';
     canvi(true);so.gira();
     const d=$('.disc');d.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>d.style.transform=`rotate(${1800-c*60+(Math.random()*36-18)}deg)`));
     en(()=>{const t=$('#tema');if(t)t.innerHTML=`<span style="background:${CATS[c].c};color:${CATS[c].t}">${CATS[c].n}</span>`;so.tic()},3700);
@@ -383,7 +396,7 @@ function partida(desada,prova){
   function final(){atura();G.fase='f';so.guanya();pintaFinal();canvi(true)}
   function pintaFinal(){
     const o=ordre(),g=o[0];if(!g)return sala();const p=porcions(g.o);
-    marc(`<div class="final">${ensaimada(g.o.w,G.cfg.need,'gros')}<div class="rank"><h2>${esc(g.o.n)}</h2><p class="sub">${p===6?'Ensaïmada completa':p+' de 6 porcions'} i ${num(g.o.pts)} punts. ${equips()?'Guanyau la partida!':'Guanya la partida!'}</p>${llista(5).replace(/<small>.*?<\/small>/g,'')}<div class="peu"><button class="b1" id="altra">Una altra partida</button></div></div></div>`);
+    marc(`<div class="final">${ensaimada(g.o.w,G.cfg.need,'gros')}<div class="rank"><div class="hd">${mascota('festa')}<h2>${esc(g.o.n)}</h2></div><p class="sub">${p===6?'Ensaïmada completa':p+' de 6 porcions'} i ${num(g.o.pts)} punts. ${equips()?'Guanyau la partida!':'Guanya la partida!'}</p>${llista(5).replace(/<small>.*?<\/small>/g,'')}<div class="peu"><button class="b1" id="altra">Una altra partida</button></div></div></div>`);
     $('#altra').onclick=()=>{for(const x of[...Object.values(G.jug),...G.eq])Object.assign(x,nous());G.q=null;G.ronda=0;sala()};
   }
 
@@ -440,12 +453,12 @@ function mobil(arrel,codi,fesBus,prova){
     let h='';
     if(!S)h=Date.now()-obert>9000?`<h2>No trobam la partida ${esc(codi)}</h2><p>Mira que el codi sigui el de la pantalla i que la partida sigui oberta. Ho seguim provant.</p><button class="b2" id="mcodi">Posa un altre codi</button>`:`<h2 class="c">Entrant a la partida…</h2>`;
     else if(tall)h=`<h2>S'ha tallat la connexió</h2><p>Ho tornam a provar tot sols. No has perdut els punts.</p>`;
-    else if(!j)h=vull?`<h2 class="c">Apuntant-te…</h2>`:`<h2>Apunta't a la partida</h2><form><label>El teu nom<input type="text" id="mnom" maxlength="18" autocomplete="off" value="${esc(nom)}"></label>${S.mode==='eq'?`<fieldset class="trieq" style="margin-top:16px"><legend>El teu equip</legend>${S.eq.map((e,i)=>`<button type="button" data-t="${i}" aria-pressed="${eq===i}">${esc(e)}</button>`).join('')}</fieldset>`:''}<p class="err" hidden style="margin-top:14px"></p><button class="b1" style="margin-top:16px">Hi vull jugar</button></form>`;
-    else if(S.f==='sala')h=`<div class="meu">${ensaimada(null)}</div><h2 class="c">Ja hi ets, ${esc(j[1])}!</h2><p class="c">${S.mode==='eq'?`Jugues amb <b>${esc(S.eq[j[2]])}</b>. `:''}Mira la pantalla: començam de seguida.</p><button class="b3" id="mcanvia">Canvia el nom${S.mode==='eq'?" o l'equip":''}</button>`;
+    else if(!j)h=vull?`<h2 class="c">Apuntant-te…</h2>`:`${mascota()}<h2 class="c">Apunta't a la partida</h2><form><label>El teu nom<input type="text" id="mnom" maxlength="18" autocomplete="off" value="${esc(nom)}"></label>${S.mode==='eq'?`<fieldset class="trieq" style="margin-top:16px"><legend>El teu equip</legend>${S.eq.map((e,i)=>`<button type="button" data-t="${i}" aria-pressed="${eq===i}">${esc(e)}</button>`).join('')}</fieldset>`:''}<p class="err" hidden style="margin-top:14px"></p><button class="b1" style="margin-top:16px">Hi vull jugar</button></form>`;
+    else if(S.f==='sala')h=`${mascota('festa')}<h2 class="c">Ja hi ets, ${esc(j[1])}!</h2><p class="c">${S.mode==='eq'?`Jugues amb <b>${esc(S.eq[j[2]])}</b>. `:''}Mira la pantalla: començam de seguida.</p><button class="b3" id="mcanvia">Canvia el nom${S.mode==='eq'?" o l'equip":''}</button>`;
     else if(S.f==='g')h=`<div class="meu">${ensaimada(meu()?.[3]||[],S.need)}</div><h2 class="c">Gira l'ensaïmada…</h2><p class="c">Mira la pantalla: ara sortirà el tema.</p>`;
     else if(S.f==='q'){const t=meva??S.fet[guard.id];h=`<div class="cap">${catTag(S.cat)}</div><div class="temps"><i></i></div><p class="q">${esc(S.t)}</p><div class="ops">${S.o.map((o,i)=>`<button class="op${t===i?' tria':t!=null?' no':''}" data-o="${i}"${t!=null?' disabled':''}><b>${LLETRES[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>${t!=null?`<p class="c" role="status"><b>${S.fet[guard.id]!=null?'Resposta enviada':'Enviant…'}</b></p>`:''}`}
     else if(S.f==='r'){const m=meu(),be=m?.[5],mv=S.fet[guard.id],n=m?m[3].filter(x=>x>=S.need).length:0;
-      h=`<div class="meu">${ensaimada(m?.[3]||[],S.need)}</div><h2 class="c">${be?'Molt bé!':be===false?'Ai, no!':'No has contestat'}</h2><p class="c">${be?`+${num(m[4])} punts${m[3][S.cat]===S.need?` i ja tens la porció de «${CATS[S.cat].n}»`:m[3][S.cat]<S.need?`. Un pas més cap a la porció de «${CATS[S.cat].n}»`:''}.`:`Era <b>${esc(S.o[S.ok])}</b>.`}${S.mode==='eq'&&mv!=null&&(mv===S.ok)!==!!be?' El teu equip ha votat una altra cosa.':''}</p><p class="c"><b>${n} de 6 porcions. Vas ${lloc()}è de ${S.rk.length}.</b></p>`.replace(/Vas (1|3)è/,'Vas $1r').replace(/Vas 2è/,'Vas 2n').replace(/Vas 4è/,'Vas 4t')}
+      h=`${mascota(be?'festa':'trista')}<h2 class="c">${be?'Molt bé!':be===false?'Ai, no!':'No has contestat'}</h2><p class="c">${be?`+${num(m[4])} punts${m[3][S.cat]===S.need?` i ja tens la porció de «${CATS[S.cat].n}»`:m[3][S.cat]<S.need?`. Un pas més cap a la porció de «${CATS[S.cat].n}»`:''}.`:`Era <b>${esc(S.o[S.ok])}</b>.`}${S.mode==='eq'&&mv!=null&&(mv===S.ok)!==!!be?' El teu equip ha votat una altra cosa.':''}</p><p class="c"><b>${n} de 6 porcions. Vas ${lloc()}è de ${S.rk.length}.</b></p><div class="meu">${ensaimada(m?.[3]||[],S.need)}</div>`.replace(/Vas (1|3)è/,'Vas $1r').replace(/Vas 2è/,'Vas 2n').replace(/Vas 4è/,'Vas 4t')}
     else if(S.f==='f'){const p=lloc();h=`<div class="meu">${ensaimada(meu()?.[3]||[],S.need)}</div><h2 class="c">${p===1?'Has guanyat!':'Partida acabada'}</h2><p class="c">${p===1?'Ja pots demanar una ensaïmada de veres.':`Ha guanyat <b>${esc(S.rk[0]?.[1])}</b>. Tu has quedat a la posició ${p} de ${S.rk.length}.`}</p>`}
     arrel.innerHTML=cos(h);
     const f=$('form',arrel);if(f){
