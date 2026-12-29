@@ -44,8 +44,7 @@ svg{display:block}
 /* inici */
 .inici{flex:1;display:grid;grid-template-columns:1fr 1fr}
 .inici .txt{padding:clamp(20px,4vw,72px);align-self:center}
-.inici .lema{display:flex;align-items:center;gap:clamp(10px,1.6vw,26px)}
-.inici .lema svg{flex:none;width:clamp(110px,15vw,230px)}
+.inici .mas{margin-bottom:clamp(10px,2vh,26px)}.inici .mas svg{width:clamp(150px,min(24vw,42vh),400px)}
 .inici h1{font-size:clamp(34px,4.6vw,76px)}
 .inici p{font-size:clamp(17px,1.5vw,22px);margin:22px 0 26px;max-width:32em}
 .inici .fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -61,7 +60,35 @@ svg{display:block}
 .qr .codi{font:400 clamp(44px,5vw,72px)/1 Bagel,sans-serif;color:var(--blau);letter-spacing:.06em;margin-top:6px}
 .qr .url{font-size:15px;overflow-wrap:anywhere;margin-top:8px}
 .sala h2{font-size:clamp(28px,3.4vw,50px)}
-.mascota{display:block}.sala .hd{display:flex;align-items:center;gap:18px}.sala .hd svg{width:clamp(110px,11vw,170px);flex:none}.rank .hd{display:flex;align-items:center;gap:18px}.rank .hd svg{width:clamp(110px,13vw,200px);flex:none}.mob .mascota{width:min(210px,60%);margin:0 auto}.mob .meu+.mascota{width:130px}
+.mascota{display:block;overflow:visible}
+.salt{animation:respira 2.4s ease-in-out infinite}
+.ulls{animation:pipella 4.2s infinite}
+.m-hola .brd{animation:saluda .55s ease-in-out infinite alternate}.m-hola .tors{animation:gronxa 1.1s ease-in-out infinite alternate}.m-hola .boca{animation:xerra .5s ease-in-out infinite alternate}
+.m-festa .salt{animation:bota .62s cubic-bezier(.3,0,.5,1) infinite alternate}.m-festa .ombra{animation:ombra .62s cubic-bezier(.3,0,.5,1) infinite alternate}.m-festa .brd,.m-festa .bre{animation:saluda .31s ease-in-out infinite alternate}.m-festa .ulls{animation:none}.m-festa .c1{animation:cama .62s ease-in-out infinite alternate}.m-festa .c2{animation:cama .62s ease-in-out infinite alternate-reverse}
+.m-trista .tors{animation:sospira 2.6s ease-in-out infinite}.m-trista .llagrima{animation:plora 1.9s ease-in infinite}
+.m-pensa .nina{animation:mira 3.4s ease-in-out infinite}.m-pensa .tors{animation:gronxa 1.7s ease-in-out infinite alternate}.m-pensa .brd{animation:toca .8s ease-in-out infinite alternate}
+.m-empeny .tors{animation:empeny .36s ease-in-out infinite alternate}.m-empeny .c1{animation:cama .36s ease-in-out infinite alternate}.m-empeny .c2{animation:cama .36s ease-in-out infinite alternate-reverse}
+.pressa .mascota{animation:tremola .16s linear infinite}
+@keyframes respira{50%{transform:translateY(-2.5px)}}
+@keyframes pipella{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes saluda{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+@keyframes gronxa{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
+@keyframes xerra{from{transform:scaleY(.55)}to{transform:scaleY(1.05)}}
+@keyframes bota{from{transform:translateY(0)}to{transform:translateY(-22px)}}
+@keyframes ombra{to{transform:scaleX(.6)}}
+@keyframes cama{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes sospira{0%,100%{transform:rotate(-3deg) scaleY(1)}50%{transform:rotate(-3deg) scaleY(.95)}}
+@keyframes plora{0%{transform:translateY(-2px);opacity:0}25%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes mira{0%,30%{transform:translateX(-4px)}45%,75%{transform:translateX(4px)}90%{transform:translateX(0)}}
+@keyframes toca{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes empeny{from{transform:rotate(5deg)}to{transform:rotate(13deg)}}
+@keyframes tremola{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes surt{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+@keyframes cau{from{transform:translateY(-8vh) rotate(0)}to{transform:translateY(108vh) rotate(720deg)}}
+.mas{display:flex;align-items:center;gap:22px}.mas svg{flex:none}
+.diu{position:relative;background:#fff;color:var(--tinta);border-radius:20px;padding:12px 20px;font-weight:700;font-size:clamp(17px,1.7vw,27px);line-height:1.2;transform-origin:left center;animation:surt .35s ease-out both}
+.diu::before,.enun.bafa::before{content:"";position:absolute;left:-15px;top:50%;margin-top:-11px;border:11px solid transparent;border-right:17px solid #fff;border-left:0}
+.confeti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}.confeti i{position:absolute;top:0;width:11px;height:17px;border-radius:2px;animation:cau linear infinite}.sala .mas{margin-bottom:14px}.sala .mas svg{width:clamp(130px,min(17vw,25vh),270px)}.mob .mascota{width:min(270px,74%);margin:0 auto}.mob .meu+.mascota{width:130px}
 .fitxes{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px;min-height:52px;align-content:flex-start}
 .fitxa{background:var(--fosc);border-radius:99px;padding:8px 18px;font-weight:700;font-size:clamp(17px,1.5vw,22px);display:flex;gap:8px;align-items:center;max-width:100%;overflow-wrap:anywhere}
 .fitxa button{min-height:0;padding:0 4px;background:none;color:#a9c4e8;font-size:20px;line-height:1}
@@ -75,6 +102,9 @@ svg{display:block}
 /* girar */
 .gira{display:grid;justify-items:center;gap:18px;text-align:center}
 #gran main.tela{max-width:none;margin:12px 0 0}#gran main.tela+.roba{display:none}
+.gira .fila{display:flex;align-items:flex-end;justify-content:center;width:100%;position:relative}
+.gira .mas{flex-direction:column-reverse;gap:18px;width:clamp(170px,23vw,340px);margin-right:-14px;z-index:2}.gira .mas svg{width:100%;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+.gira .diu{transform-origin:center bottom;box-shadow:0 0 0 3px var(--blau)}.gira .diu::before{left:50%;top:100%;margin:0 0 0 -11px;border:11px solid transparent;border-top:17px solid var(--blau);border-bottom:0}
 .gira .roda{margin-top:16px;position:relative;filter:drop-shadow(0 12px 14px rgba(11,47,96,.45));width:min(56vh,80vw,640px)}
 .gira .agulla{position:absolute;left:50%;top:-14px;margin-left:-20px;border:20px solid transparent;border-top:38px solid #c93a24;border-bottom:0;z-index:2;filter:drop-shadow(0 0 0 #fff)}
 .gira .disc{transition:transform 3.6s cubic-bezier(.12,.7,.1,1)}
@@ -97,9 +127,12 @@ svg{display:block}
 .op.be{background:#2f8f46;color:#fff}.op.be>b{background:#fff;color:#1f6b32}.op.be em{opacity:1}
 .op.no{opacity:.5}
 
+.preg .mas,.res .mas{gap:26px}.preg .mas .enun,.res .mas .enun{flex:1;position:relative}
+.preg .mas svg{width:clamp(150px,min(20vw,34vh),320px)}.res .mas svg{width:clamp(110px,min(13vw,21vh),200px)}
 /* resultat i rànquing */
 .res{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(18px,3vw,48px);align-items:start}
 .res .enun{font-size:clamp(22px,2.6vw,38px);padding:clamp(16px,2vw,28px)}
+.qres{font-weight:700;font-size:clamp(18px,1.7vw,27px);line-height:1.25}
 .res .ops{grid-template-columns:1fr;gap:10px}
 .res .op{font-size:clamp(17px,1.6vw,25px);padding:10px 16px}
 .nota{font-size:clamp(17px,1.5vw,23px);font-weight:600}
@@ -115,7 +148,7 @@ svg{display:block}
 
 /* final */
 .final{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,64px);align-items:center}
-.final svg.gros{width:100%;max-width:520px;margin:auto}
+.final svg.gros{width:86%;max-width:480px;margin:0 0 0 auto}.podi{position:relative;padding-bottom:clamp(50px,9vh,100px)}.podi .mascota{position:absolute;left:0;bottom:0;width:62%;max-width:380px}
 .final h2{font-size:clamp(34px,4.4vw,80px);overflow-wrap:anywhere}#app.prova .final h2{font-size:clamp(30px,3vw,54px)}
 .final .sub{font-size:clamp(18px,1.8vw,28px);margin:10px 0 22px}
 
@@ -143,8 +176,8 @@ svg{display:block}
 
 @media(max-width:1000px){#app.prova{flex-direction:column}#mobilprova{width:100%}}
 @media(max-width:860px){.inici,.sala,.res,.final{grid-template-columns:1fr}.inici .tela{box-shadow:inset 0 8px #fff}.inici .tela svg{max-width:340px}.qr{max-width:400px;width:100%;margin:auto}.final svg.gros{max-width:280px}#gran main{justify-content:flex-start}}
-@media(max-width:560px){#gran .preg .ops{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.gira .disc,.temps i{transition:none}}
+@media(max-width:560px){#gran .preg .mas svg,#gran .res .mas svg{width:96px}#gran .preg .mas,#gran .res .mas{gap:18px}.gira .fila{display:block}.gira .roda{margin-inline:auto}.gira .mas{margin:0 auto;width:150px}#gran .preg .ops{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mascota *,.mascota,.diu{animation:none!important}.confeti{display:none}.gira .disc,.temps i{transition:none}}
 </style>
 </head>
 <body>
@@ -194,14 +227,22 @@ const ensaimada=(w,need=1,cls='')=>{let h='';for(let i=0;i<6;i++){const v=w?Math
   h+=`<path d="${arc(0,103,i*60-30,i*60+30)}" fill="${CATS[i].c}" opacity="${v>=1?1:.55}"/>`+(v>=1?'':`<path d="${arc(0,89,i*60-30,i*60+30)}" fill="#fff"/>`)+(v>=1?`<use href="#porcio${i}" x="${x}" y="${y}"/>`:v>0?`<use href="#porcio${i}" transform="translate(${x} ${y}) scale(${.45+.35*v})"/>`:'')}
   const n=w?w.filter(x=>x>=need).length:6;
   return `<svg class="${cls}" viewBox="-108 -108 216 216" role="img" aria-label="Ensaïmada amb ${n} de 6 porcions"><circle r="107" fill="#fff"/>${h}</svg>`};
-// La mascota. cara: 'hola' | 'festa' | 'trista'
-const mascota=(cara='hola',cls='mascota')=>{
-  const L='fill="none" stroke="#0b2f60" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"',ma=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#0b2f60" stroke-width="4"/>`;
-  const b={hola:`<path ${L} d="M66 6Q88 0 90 -24"/>${ma(91,-31)}<path ${L} d="M-60 22Q-86 30 -84 50"/>${ma(-84,55)}`,festa:`<path ${L} d="M66 4Q90 -8 88 -36"/>${ma(88,-43)}<path ${L} d="M-62 14Q-90 2 -88 -26"/>${ma(-88,-33)}`,trista:`<path ${L} d="M64 14Q82 28 78 50"/>${ma(78,56)}<path ${L} d="M-58 22Q-80 34 -76 54"/>${ma(-76,60)}`}[cara];
-  const ull=x=>cara==='festa'?`<path ${L} stroke-width="5" d="M${x-9} 7q9 -13 18 0"/>`:`<ellipse cx="${x}" cy="3" rx="9.5" ry="11.5" fill="#fff" stroke="#0b2f60" stroke-width="3"/><circle cx="${x+(cara==='trista'?0:2)}" cy="${cara==='trista'?8:4}" r="5.4" fill="#0b2f60"/><circle cx="${x+4}" cy="${cara==='trista'?5:1}" r="2" fill="#fff"/>`;
-  const boca=cara==='trista'?`<path ${L} stroke-width="4.5" d="M-6 32q9 -10 18 0"/>`:`<path d="M-11 20Q3 25 17 20Q15 38 3 38T-11 20Z" fill="#8b2314" stroke="#0b2f60" stroke-width="3.5" stroke-linejoin="round"/><path d="M-4 33Q3 27 11 33Q7 37 3 37T-4 33Z" fill="#f58b7c"/>`;
-  const cama=x=>`<path ${L} d="M${x} 50V78"/><path d="M${x-9} 84q0 -9 9 -9h5q10 1 11 9z" fill="#c93a24" stroke="#0b2f60" stroke-width="4" stroke-linejoin="round"/>`;
-  return `<svg class="${cls}" viewBox="-104 -76 208 168" role="img" aria-label="La mascota: Mallorca en petit">${cama(-14)}${cama(24)}${b}<use href="#cosilla"/>${ull(-17)}${ull(22)}<g fill="#f58b7c" opacity=".75"><ellipse cx="-33" cy="19" rx="7" ry="4.5"/><ellipse cx="39" cy="19" rx="7" ry="4.5"/></g>${boca}</svg>`};
+// La mascota. cara: 'hola' saluda · 'festa' bota · 'trista' · 'pensa' · 'empeny' fa girar la roda
+const mascota=(cara='hola',cls='')=>{
+  const L='fill="none" stroke="#0b2f60" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"',ma=(x,y)=>`<circle cx="${x}" cy="${y}" r="7.5" fill="#fff" stroke="#0b2f60" stroke-width="4"/>`;
+  // cada braç es dibuixa des de l'espatlla (0,0) perquè pugui girar
+  const B={amunt:['M0 0Q22 -6 24 -30',25,-37],avall:['M0 0Q18 10 14 34',14,40],barra:['M0 0Q12 34 -22 36',-28,34],davant:['M0 0Q18 -5 32 -4',38,-4]};
+  const br=(b,x,y,m,k)=>`<g transform="translate(${x} ${y}) scale(${m} 1)"><g class="${k}"><path ${L} d="${B[b][0]}"/>${ma(B[b][1],B[b][2])}</g></g>`;
+  const [dr,es]={hola:['amunt','avall'],festa:['amunt','amunt'],trista:['avall','avall'],pensa:['barra','avall'],empeny:['davant','davant']}[cara];
+  const ull=x=>cara==='festa'?`<path ${L} stroke-width="5" d="M${x-9} 4q9 -13 18 0"/>`:`<ellipse cx="${x}" rx="9.5" ry="11.5" fill="#fff" stroke="#0b2f60" stroke-width="3"/><g class="nina"><circle cx="${x+(cara==='trista'?0:2)}" cy="${{trista:5,pensa:-4}[cara]??1}" r="5.4" fill="#0b2f60"/><circle cx="${x+4}" cy="${{trista:2,pensa:-7}[cara]??-2}" r="2" fill="#fff"/></g>`;
+  const boca={trista:`<path ${L} stroke-width="4.5" d="M-6 32q9 -10 18 0"/><path class="llagrima" d="M-24 16q-7 10 0 12q7 -2 0 -12z" fill="#8fd0ff" stroke="#0b2f60" stroke-width="2"/>`,pensa:`<path ${L} stroke-width="4.5" d="M-5 27q7 4 14 -1"/>`,empeny:`<path d="M-9 21H15V31H-9Z" fill="#fff" stroke="#0b2f60" stroke-width="3.5" stroke-linejoin="round"/><path d="M-1 21V31M7 21V31" stroke="#0b2f60" stroke-width="2"/>`}[cara]||`<g transform="translate(3 20)"><g class="boca"><path d="M-14 0Q0 5 14 0Q12 18 0 18T-14 0Z" fill="#8b2314" stroke="#0b2f60" stroke-width="3.5" stroke-linejoin="round"/><path d="M-7 13Q0 7 8 13Q4 17 0 17T-7 13Z" fill="#f58b7c"/></g></g>`;
+  const cama=(x,k)=>`<g transform="translate(${x} 50)"><g class="${k}"><path ${L} d="M0 0V28"/><path d="M-9 34q0 -9 9 -9h5q10 1 11 9z" fill="#c93a24" stroke="#0b2f60" stroke-width="4" stroke-linejoin="round"/></g></g>`;
+  return `<svg class="mascota m-${cara} ${cls}" viewBox="-112 -90 224 182" role="img" aria-label="La mascota: Mallorca en petit"><ellipse class="ombra" cy="86" rx="46" ry="5" fill="#0b2f60" opacity=".35"/><g class="salt">${cama(-14,'c1')}${cama(24,'c2')}<g transform="translate(4 62)"><g class="tors"><g transform="translate(-4 -62)">${cara==='pensa'?'':br(dr,66,6,1,'brd')}${br(es,-60,20,-1,'bre')}<use href="#cosilla"/><g transform="translate(0 3)"><g class="ulls">${ull(-17)}${ull(22)}</g></g><g fill="#f58b7c" opacity=".75"><ellipse cx="-33" cy="19" rx="7" ry="4.5"/><ellipse cx="39" cy="19" rx="7" ry="4.5"/></g>${boca}${cara==='pensa'?br(dr,56,10,1,'brd'):''}</g></g></g></g></svg>`};
+// La mascota amb una bafarada; diu() li canvia la cara i les paraules.
+const parla=(cara,t='',cls='')=>`<div class="mas ${cls}">${mascota(cara)}<p class="diu" aria-live="polite"${t?'':' hidden'}>${esc(t)}</p></div>`;
+const diu=(cara,t='',on='#gran .mas')=>{const e=$(on);if(!e)return;$('svg',e).outerHTML=mascota(cara);const b=$('.diu',e).cloneNode();b.textContent=t;b.hidden=!t;$('.diu',e).replaceWith(b)};
+const tria=a=>a[Math.random()*a.length|0];
+const confeti=()=>`<div class="confeti" aria-hidden="true">${Array.from({length:46},(_,i)=>`<i style="left:${Math.random()*100}%;background:${CATS[i%6].c};animation-delay:${(-Math.random()*5).toFixed(2)}s;animation-duration:${(3+Math.random()*3).toFixed(2)}s"></i>`).join('')}</div>`;
 const ROBA='<div class="roba" aria-hidden="true"></div>';
 
 /* ---------- so ---------- */
@@ -239,11 +280,14 @@ function busLocal(){const m=[];let host=()=>{};const c=o=>JSON.parse(JSON.string
 /* ---------- pantalla gran ---------- */
 const gran=$('#gran');let H=null;
 
+let xerrameca=0;
 function inici(){
+  clearInterval(xerrameca);let nf=0;const F=[['hola','Hola! Jugam?'],['pensa','Qui en sap més, de tots?'],['festa','Vull veure mòbils enlaire!'],['hola','Aquesta ensaïmada no es compra: es guanya.']];
+  xerrameca=setInterval(()=>{if(!$('.inici'))return clearInterval(xerrameca);nf=(nf+1)%F.length;diu(...F[nf])},4500);
   H?.tanca();H=null;$('#mobilprova').hidden=true;$('#app').className='';
   const vell=!enClaude&&cau.get('partida');
   gran.innerHTML=`${enClaude?'<div class="avis">Això és la vista prèvia. Aquí s\'hi juga amb jugadors de mostra: els mòbils de veres hi entraran a la web pública.</div>':''}<div class="inici"><div class="txt">
-    <div class="lema">${mascota()}<h1>Trivial de s'Ensaïmada</h1></div>
+    ${parla('hola','Hola! Jugam?')}<h1>Trivial de s'Ensaïmada</h1>
     <p>Sis temes, sis porcions. Contestau tots alhora des del mòbil. Guanya qui completa primer l'ensaïmada.</p>
     <div class="fila">${enClaude?'':'<button class="b1" id="crea">Crea una partida</button>'}<button class="${enClaude?'b1':'b2'}" id="prova">${enClaude?'Juga una partida de prova':'Prova-ho sense mòbils'}</button>${vell?'<button class="b3" id="segueix">Continua la partida '+esc(vell.codi)+'</button>':''}</div>
     ${enClaude?'':'<form id="entra"><input type="text" id="codi" aria-label="Codi de la partida" placeholder="Codi" maxlength="5" autocomplete="off" autocapitalize="characters"><button class="b2">Entra</button></form>'}
@@ -290,8 +334,8 @@ function partida(desada,prova){
       const pres=new Set(Object.entries(G.jug).filter(([i])=>i!==id).map(([,j])=>j.n.toLowerCase()));
       let nom=n,k=2;while(pres.has(nom.toLowerCase()))nom=n+' '+k++;
       const t=equips()?Math.min(Math.max(0,m.t|0),G.eq.length-1):null;
-      G.jug[id]={...(G.jug[id]||nous()),n:nom,t};
-      canvi();if(G.fase==='sala')pintaFitxes();else pintaComptador();
+      const nou=!G.jug[id];G.jug[id]={...(G.jug[id]||nous()),n:nom,t};
+      canvi();if(G.fase==='sala'){pintaFitxes();if(nou)diu('festa',tria(['Hola, '+nom+'!','Ja tenim '+nom+'!',nom+' ja és aquí!']))}else pintaComptador();
     }
     if(m.k==='a'&&G.fase==='q'&&m.r===G.ronda&&G.jug[id]&&!G.ans[id]&&m.o>=0&&m.o<4&&Number.isInteger(m.o)){
       G.ans[id]={o:m.o,ms:Math.min(G.cfg.secs*1000,Math.max(0,Date.now()-G.ini))};canvi();pintaComptador();
@@ -317,7 +361,7 @@ function partida(desada,prova){
     if(!prova){const q=qrcode(0,'M');q.addData(url);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
     const sel=(id,l,v,os)=>`<label>${l}<select id="${id}">${os.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select></label>`;
     marc(`<div class="sala"><div class="qr">${prova?ensaimada(null)+'<div class="codi">PROVA</div><p class="url">A la partida de veres, aquí hi ha el QR i el codi.</p>':qr+`<div class="codi">${G.codi}</div><p class="url">Escaneja el QR, o entra a<br><b>${esc(base.replace(/^https?:\/\//,''))}</b><br>i posa-hi el codi</p>`}</div>
-      <div><div class="hd">${mascota()}<h2 id="quants"></h2></div><div id="fitxes"></div>
+      <div>${parla('hola','Agafau el mòbil i apuntau-vos!')}<h2 id="quants"></h2><div id="fitxes"></div>
       <div class="opc">${sel('mode','Com jugau?',G.cfg.mode,[['ind','Cadascú pel seu compte'],['eq','Per equips']])}
       ${sel('neq','Quants equips?',G.cfg.eq,[2,3,4,5,6,7,8].map(n=>[n,n+' equips']))}
       ${sel('need','Quant ha de durar?',G.cfg.need,[[1,'Curta: 1 encert per porció'],[2,'Normal: 2 encerts per porció'],[3,'Llarga: 3 encerts per porció']])}
@@ -354,10 +398,10 @@ function partida(desada,prova){
   function gira(){
     atura();if(!G.repren){G.ronda++;G.q=triaPregunta()}G.repren=0;G.ans={};G.fase='g';
     const c=G.q.cat;
-    marc(`<div class="gira"><div class="roda"><div class="agulla"></div><div class="disc">${ensaimada(null)}</div></div><h2 id="tema"><span>Què tocarà?</span></h2></div>`);$('#gran main').className='tela';
+    marc(`<div class="gira"><div class="fila">${parla('empeny','Som-hi, que gira!')}<div class="roda"><div class="agulla"></div><div class="disc">${ensaimada(null)}</div></div></div><h2 id="tema"><span>Què tocarà?</span></h2></div>`);$('#gran main').className='tela';
     canvi(true);so.gira();
     const d=$('.disc');d.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>d.style.transform=`rotate(${1800-c*60+(Math.random()*36-18)}deg)`));
-    en(()=>{const t=$('#tema');if(t)t.innerHTML=`<span style="background:${CATS[c].c};color:${CATS[c].t}">${CATS[c].n}</span>`;so.tic()},3700);
+    en(()=>{const t=$('#tema');if(t)t.innerHTML=`<span style="background:${CATS[c].c};color:${CATS[c].t}">${CATS[c].n}</span>`;diu('festa',tria(['Ha tocat '+CATS[c].n+'!','Mòbils a punt!','Aquest tema m\'agrada!']));so.tic()},3700);
     en(pregunta,5600);
   }
   function pregunta(){
@@ -366,9 +410,9 @@ function partida(desada,prova){
   }
   function pintaPregunta(){
     const q=G.q;
-    marc(`<div class="preg"><div class="cap">${catTag(q.cat)}<span>Pregunta ${G.ronda}</span><span class="sep"></span><span id="han"></span><span class="gran" id="seg" style="font-size:1.7em"></span></div><div class="temps"><i></i></div><h2 class="enun">${esc(q.t)}</h2><div class="ops">${q.o.map((o,i)=>`<div class="op"><b>${LLETRES[i]}</b><span>${esc(o)}</span></div>`).join('')}</div></div>`);
+    marc(`<div class="preg"><div class="cap">${catTag(q.cat)}<span>Pregunta ${G.ronda}</span><span class="sep"></span><span id="han"></span><span class="gran" id="seg" style="font-size:1.7em"></span></div><div class="temps"><i></i></div><div class="mas">${mascota('pensa')}<h2 class="enun bafa">${esc(q.t)}</h2></div><div class="ops">${q.o.map((o,i)=>`<div class="op"><b>${LLETRES[i]}</b><span>${esc(o)}</span></div>`).join('')}</div></div>`);
     pintaComptador();let ant=99;
-    const tic=()=>{const r=resta(),s=Math.ceil(r/1000);const e=$('#seg');if(!e)return;e.textContent=s;$('.temps i').style.width=(r/G.cfg.secs/10)+'%';if(s!==ant&&s<=5&&s>0)so.tic();ant=s;if(Date.now()>G.fi+900)resol()};
+    const tic=()=>{const r=resta(),s=Math.ceil(r/1000);const e=$('#seg');if(!e)return;e.textContent=s;$('.temps i').style.width=(r/G.cfg.secs/10)+'%';if(s!==ant&&s<=5&&s>0){so.tic();$('.preg .mas').classList.add('pressa')}ant=s;if(Date.now()>G.fi+900)resol()};
     tic();rellotge=setInterval(tic,200);
   }
   function pintaComptador(){const e=$('#han');if(e&&G.fase==='q')e.textContent=`Han contestat ${Object.keys(G.ans).length} de ${Object.keys(G.jug).length}`}
@@ -389,14 +433,14 @@ function partida(desada,prova){
   function resultat(){
     const q=G.q,n=[0,0,0,0];Object.values(G.ans).forEach(a=>n[a.o]++);
     const fi=ordre().some(u=>porcions(u.o)===6);
-    marc(`<div class="res"><div class="esq"><div class="cap">${catTag(q.cat)}<span>Pregunta ${G.ronda}</span></div><h2 class="enun">${esc(q.t)}</h2><div class="ops">${q.o.map((o,i)=>`<div class="op ${i===q.ok?'be':'no'}"><b>${LLETRES[i]}</b><span>${esc(o)}</span><em>${n[i]}</em></div>`).join('')}</div>${q.nota?`<p class="nota">${esc(q.nota)}</p>`:''}<div class="peu"><button class="b1" id="seg2">${fi?'Qui ha guanyat?':'Següent pregunta'}</button></div></div><div class="rank"><h3>Classificació</h3>${llista(7)}</div></div>`);
+    marc(`<div class="res"><div class="esq"><div class="cap">${catTag(q.cat)}<span>Pregunta ${G.ronda}</span></div><div class="mas">${mascota(n[q.ok]?'festa':'trista')}<h2 class="enun bafa">${n[q.ok]?(n[q.ok]===Object.keys(G.jug).length?'Tots l\'heu encertada!':n[q.ok]===1?'Només una persona l\'ha encertada!':n[q.ok]+' l\'heu encertada!'):'Ningú? Ai, ai, ai…'}</h2></div><p class="qres">${esc(q.t)}</p><div class="ops">${q.o.map((o,i)=>`<div class="op ${i===q.ok?'be':'no'}"><b>${LLETRES[i]}</b><span>${esc(o)}</span><em>${n[i]}</em></div>`).join('')}</div>${q.nota?`<p class="nota">${esc(q.nota)}</p>`:''}</div><div class="rank"><h3>Classificació</h3>${llista(6)}<div class="peu"><button class="b1" id="seg2">${fi?'Qui ha guanyat?':'Següent pregunta'}</button></div></div></div>`);
     const seg=()=>{if(G.fase==='r')fi?final():gira()};$('#seg2').onclick=seg;$('#seg2').focus({preventScroll:true});
     if(G.cfg.auto)en(seg,G.cfg.auto*1000);
   }
   function final(){atura();G.fase='f';so.guanya();pintaFinal();canvi(true)}
   function pintaFinal(){
     const o=ordre(),g=o[0];if(!g)return sala();const p=porcions(g.o);
-    marc(`<div class="final">${ensaimada(g.o.w,G.cfg.need,'gros')}<div class="rank"><div class="hd">${mascota('festa')}<h2>${esc(g.o.n)}</h2></div><p class="sub">${p===6?'Ensaïmada completa':p+' de 6 porcions'} i ${num(g.o.pts)} punts. ${equips()?'Guanyau la partida!':'Guanya la partida!'}</p>${llista(5).replace(/<small>.*?<\/small>/g,'')}<div class="peu"><button class="b1" id="altra">Una altra partida</button></div></div></div>`);
+    marc(`${confeti()}<div class="final"><div class="podi">${ensaimada(g.o.w,G.cfg.need,'gros')}${mascota('festa')}</div><div class="rank"><h2>${esc(g.o.n)}</h2><p class="sub">${p===6?'Ensaïmada completa':p+' de 6 porcions'} i ${num(g.o.pts)} punts. ${equips()?'Guanyau la partida!':'Guanya la partida!'}</p>${llista(5).replace(/<small>.*?<\/small>/g,'')}<div class="peu"><button class="b1" id="altra">Una altra partida</button></div></div></div>`);
     $('#altra').onclick=()=>{for(const x of[...Object.values(G.jug),...G.eq])Object.assign(x,nous());G.q=null;G.ronda=0;sala()};
   }
 
@@ -455,11 +499,11 @@ function mobil(arrel,codi,fesBus,prova){
     else if(tall)h=`<h2>S'ha tallat la connexió</h2><p>Ho tornam a provar tot sols. No has perdut els punts.</p>`;
     else if(!j)h=vull?`<h2 class="c">Apuntant-te…</h2>`:`${mascota()}<h2 class="c">Apunta't a la partida</h2><form><label>El teu nom<input type="text" id="mnom" maxlength="18" autocomplete="off" value="${esc(nom)}"></label>${S.mode==='eq'?`<fieldset class="trieq" style="margin-top:16px"><legend>El teu equip</legend>${S.eq.map((e,i)=>`<button type="button" data-t="${i}" aria-pressed="${eq===i}">${esc(e)}</button>`).join('')}</fieldset>`:''}<p class="err" hidden style="margin-top:14px"></p><button class="b1" style="margin-top:16px">Hi vull jugar</button></form>`;
     else if(S.f==='sala')h=`${mascota('festa')}<h2 class="c">Ja hi ets, ${esc(j[1])}!</h2><p class="c">${S.mode==='eq'?`Jugues amb <b>${esc(S.eq[j[2]])}</b>. `:''}Mira la pantalla: començam de seguida.</p><button class="b3" id="mcanvia">Canvia el nom${S.mode==='eq'?" o l'equip":''}</button>`;
-    else if(S.f==='g')h=`<div class="meu">${ensaimada(meu()?.[3]||[],S.need)}</div><h2 class="c">Gira l'ensaïmada…</h2><p class="c">Mira la pantalla: ara sortirà el tema.</p>`;
+    else if(S.f==='g')h=`${mascota('empeny')}<h2 class="c">Gira l'ensaïmada…</h2><p class="c">Mira la pantalla: ara sortirà el tema.</p><div class="meu">${ensaimada(meu()?.[3]||[],S.need)}</div>`;
     else if(S.f==='q'){const t=meva??S.fet[guard.id];h=`<div class="cap">${catTag(S.cat)}</div><div class="temps"><i></i></div><p class="q">${esc(S.t)}</p><div class="ops">${S.o.map((o,i)=>`<button class="op${t===i?' tria':t!=null?' no':''}" data-o="${i}"${t!=null?' disabled':''}><b>${LLETRES[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>${t!=null?`<p class="c" role="status"><b>${S.fet[guard.id]!=null?'Resposta enviada':'Enviant…'}</b></p>`:''}`}
     else if(S.f==='r'){const m=meu(),be=m?.[5],mv=S.fet[guard.id],n=m?m[3].filter(x=>x>=S.need).length:0;
       h=`${mascota(be?'festa':'trista')}<h2 class="c">${be?'Molt bé!':be===false?'Ai, no!':'No has contestat'}</h2><p class="c">${be?`+${num(m[4])} punts${m[3][S.cat]===S.need?` i ja tens la porció de «${CATS[S.cat].n}»`:m[3][S.cat]<S.need?`. Un pas més cap a la porció de «${CATS[S.cat].n}»`:''}.`:`Era <b>${esc(S.o[S.ok])}</b>.`}${S.mode==='eq'&&mv!=null&&(mv===S.ok)!==!!be?' El teu equip ha votat una altra cosa.':''}</p><p class="c"><b>${n} de 6 porcions. Vas ${lloc()}è de ${S.rk.length}.</b></p><div class="meu">${ensaimada(m?.[3]||[],S.need)}</div>`.replace(/Vas (1|3)è/,'Vas $1r').replace(/Vas 2è/,'Vas 2n').replace(/Vas 4è/,'Vas 4t')}
-    else if(S.f==='f'){const p=lloc();h=`<div class="meu">${ensaimada(meu()?.[3]||[],S.need)}</div><h2 class="c">${p===1?'Has guanyat!':'Partida acabada'}</h2><p class="c">${p===1?'Ja pots demanar una ensaïmada de veres.':`Ha guanyat <b>${esc(S.rk[0]?.[1])}</b>. Tu has quedat a la posició ${p} de ${S.rk.length}.`}</p>`}
+    else if(S.f==='f'){const p=lloc();h=`${mascota(p===1?'festa':'hola')}<h2 class="c">${p===1?'Has guanyat!':'Partida acabada'}</h2><p class="c">${p===1?'Ja pots demanar una ensaïmada de veres.':`Ha guanyat <b>${esc(S.rk[0]?.[1])}</b>. Tu has quedat a la posició ${p} de ${S.rk.length}.`}</p>`}
     arrel.innerHTML=cos(h);
     const f=$('form',arrel);if(f){
       $$('[data-t]',f).forEach(b=>b.onclick=()=>{nom=$('#mnom',arrel).value;eq=+b.dataset.t;$$('[data-t]',f).forEach(x=>x.setAttribute('aria-pressed',x===b))});
