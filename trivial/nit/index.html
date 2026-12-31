@@ -391,15 +391,16 @@ const compara=(x,q,tipus)=>{
 
 /* ---------- mòbil d'un equip ---------- */
 function mobil(codi){
-  const CL='nit_'+codi;let E=null,rebut=0,jo=Object.assign({dev:hex(crypto.getRandomValues(new Uint8Array(6))),t:null,ans:{},E:0},cau.get(CL)),vista='',avis='',canviar=null,tmr=0,brut=null,fi=0,fiId='';
+  const CL='nit2_'+codi;let E=null,rebut=0,jo=Object.assign({dev:hex(crypto.getRandomValues(new Uint8Array(6))),t:null,ans:{},E:0},cau.get(CL)),vista='',avis='',canviar=null,tmr=0,brut=null,fi=0,fiId='';
   const desa=()=>cau.set(CL,jo);desa();
   document.body.className='';app.className='mob';
-  const bus=busMobil('n-'+codi,p=>{if(p.k==='st')estat(p);else if(p.k==='me'&&p.dev===jo.dev){let nou=0;for(const b in p.ans)if(brut!==+b&&(!jo.ans[b]||p.ans[b].s>jo.ans[b].s)){jo.ans[b]=p.ans[b];nou=1}if(nou){$('#full')?.removeAttribute('data-b');desa();vista=''}pinta()}});
+  const bus=busMobil('n2-'+codi,p=>{if(p.k==='st')estat(p);else if(p.k==='me'&&p.dev===jo.dev){let nou=0;for(const b in p.ans)if(brut!==+b&&(!jo.ans[b]||p.ans[b].s>jo.ans[b].s)){jo.ans[b]=p.ans[b];nou=1}if(nou){$('#full')?.removeAttribute('data-b');desa();vista=''}pinta()}});
   const meu=()=>jo.t!=null&&E?.dev[jo.t]===jo.dev;
   const A=b=>jo.ans[b]??=({x:[],f:0,s:0});
   const envia=(b,f)=>{const a=A(b);if(f!=null)a.f=f;a.ok=0;if(brut===b)brut=null;a.s=Math.max(Date.now(),a.s+1);desa();bus.envia({k:'a',t:jo.t,dev:jo.dev,b,E:jo.E,...a})};
   const reenvia=b=>{const a=jo.ans[b];if(a?.s)bus.envia({k:'a',t:jo.t,dev:jo.dev,b,E:jo.E,...a})};
   function estat(p){
+    if(p.o&&!p.blk?.q?.l)return;
     if(E&&p.E===E.E&&p.L<E.L)return;if(E&&p.E<E.E)return;
     const abans=E;rebut=Date.now();
     if(jo.E!==p.E){if(jo.E){jo.ans={};jo.t=null}jo.E=p.E;desa();vista=''}
@@ -471,8 +472,9 @@ function mobil(codi){
 // M: clau → [valor, versió, qui]. Guanya la versió més alta, i així tots acaben igual encara que un es desconnecti.
 //   viu {b,o,i pregunta,g número de sortida,r represa,ms,pau} · seg.b segons · fe.b ronda feta · scr · eq [noms] · dev.t · a.t.b {x,f} · v.t.b.q {v,x} · x.t extra · n.b.q anul·lada · s.b solució mostrada
 async function node(clau,rol,enCanvi,enOrdre){
-  const codi=await codiDe(clau),sec=hex((await sha('org:'+clau)).slice(0,12)),CL='nitorg_'+codi,jo=hex(crypto.getRandomValues(new Uint8Array(4)));
-  const des=cau.get(CL)||{E:0,M:{}};let E=des.E,M=des.M,L=0;const veu={};let okA=false,okO=false;
+  const codi=await codiDe(clau),sec=hex((await sha('org:'+clau)).slice(0,12)),CL='nitorg2_'+codi,jo=hex(crypto.getRandomValues(new Uint8Array(4)));
+  const vell=cau.get('nitorg_'+codi)?.M?.eq?.[0],des=cau.get(CL)||(vell?{E:Date.now(),M:{eq:[vell,1,jo]}}:{E:0,M:{}}); // canals i memòria «2»: les pàgines de la versió d'abans no hi poden interferir; se'n conserven els noms
+ let E=des.E,M=des.M,L=0;const veu={};let okA=false,okO=false;
   const recalc=()=>{L=0;for(const k in M)if(k[0]!=='a'||k[1]!=='.')L=Math.max(L,M[k][1])};recalc();
   let desaT=0;const desa=()=>{clearTimeout(desaT);desaT=setTimeout(()=>cau.set(CL,{E,M}),150)};addEventListener('pagehide',()=>cau.set(CL,{E,M}));
   const g=(k,d)=>M[k]?M[k][0]:d;
@@ -488,7 +490,7 @@ async function node(clau,rol,enCanvi,enOrdre){
   const batec=()=>{const v=viu_();return {k:'h',jo,rol,E,d:digest(),...(v.o&&!v.pau&&fiId===idT(v)?{tid:fiId,rest:resta()}:{})}};
   let darrer=0;
   const sync=()=>{const n=Date.now();if(n-darrer<2500)return;darrer=n;org.envia({k:'full',E,M})};
-  const org=canal(PREFIX+'no-'+sec,p=>{
+  const org=canal(PREFIX+'no2-'+sec,p=>{
     if(p.k==='au')return enOrdre?.(p);
     if(p.jo){veu[p.jo]={t:Date.now(),rol:p.rol}}
     if(p.tid&&p.E===E&&p.tid===fiId&&Date.now()+p.rest<fi-400){fi=Date.now()+p.rest;cau.set('nit_fi_'+codi,{id:fiId,fi});publica();enCanvi()}
@@ -497,8 +499,8 @@ async function node(clau,rol,enCanvi,enOrdre){
     if(p.k==='op'||p.k==='full'){if(fus(p.M))canviat();return}
     if(p.k==='h'){if(p.d!==digest())setTimeout(sync,Math.random()*900);enCanvi()}
   },ok=>{okO=ok;if(ok)org.envia(batec());enCanvi()});
-  const pub=canal(PREFIX+'n-'+codi,()=>{},ok=>{okA=ok;if(ok)publica();enCanvi()});
-  canal(PREFIX+'n-'+codi+'-h',p=>{
+  const pub=canal(PREFIX+'n2-'+codi,()=>{},ok=>{okA=ok;if(ok)publica();enCanvi()});
+  canal(PREFIX+'n2-'+codi+'-h',p=>{
     if(p.k==='hi'){publica();if(p.t!=null&&g('dev.'+p.t)===p.dev)retorna(p.t,p.dev);return}
     if(p.k==='claim'){if(!(p.t in N.eq()))return;if(g('dev.'+p.t)!==p.dev)posa({['dev.'+p.t]:p.dev});else publica();return setTimeout(()=>retorna(p.t,p.dev),200)}
     if(p.k==='a'){if(p.E!==E||g('dev.'+p.t)!==p.dev||!DADES.blocs[p.b]||!Array.isArray(p.x))return;const k=`a.${p.t}.${p.b}`,v=[{x:DADES.blocs[p.b].q.map((_,i)=>String(p.x[i]??'').slice(0,120)),f:+p.f||0},p.s,p.dev];
