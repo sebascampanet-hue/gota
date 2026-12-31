@@ -287,6 +287,21 @@ body.pan{background:#eef3fa;color:var(--tinta)}
 .una.emo{font-size:min(15vw,34vh);letter-spacing:.06em;line-height:1.1;white-space:nowrap}
 .una.aud{font-size:clamp(34px,5vw,90px)}.una.aud span{font-size:2.6em;line-height:1}.una.aud.toca{background:#ffd45c}
 [data-a^="eq."]{min-width:56px;justify-content:center;font-size:20px}
+
+/* targetes */
+.tj{display:inline-block;width:.72em;height:1em;border-radius:.13em;box-shadow:0 0 0 .06em rgba(0,0,0,.35);transform:rotate(6deg);vertical-align:-.12em;flex:none}
+.tj.g{background:#ffd21f}.tj.v{background:#e02b20}
+.tjs{display:inline-flex;gap:.28em;margin-left:.45em;flex-wrap:wrap}.gp .tjs{font-size:clamp(20px,2.2vw,38px);margin:.35em 0 0;justify-content:center}
+.gpeu span.tjs{background:none;padding:0;border-radius:0}
+.tjf{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;gap:8px 14px;align-items:center;border-top:1px solid var(--linia);padding-top:10px}.tjf>b{overflow-wrap:anywhere;line-height:1.15}
+.tjl{display:flex;flex-wrap:wrap;justify-content:flex-end}.tjl button{background:none;min-height:44px;min-width:36px;padding:0 6px;font-size:25px}
+.tjb{display:flex;gap:8px}.tjb button{background:var(--roba);color:var(--fosc);min-height:48px;min-width:64px;padding:6px 12px;font-size:22px;border-radius:12px;font-weight:700}
+.avtj{position:fixed;z-index:8;top:18px;left:50%;transform:translateX(-50%);width:min(92vw,440px);background:#fff;color:var(--tinta);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.45);padding:16px 20px;display:flex;gap:20px;align-items:center;font-size:20px;pointer-events:none;animation:cau-tj .45s cubic-bezier(.2,1.4,.4,1)}
+.avtj>.tj{font-size:62px}.avtj b{display:block;font:400 1.45em/1.05 Bagel,sans-serif}.avtj span{font-weight:700}
+.avtj.gran{top:auto;bottom:3vh;width:max-content;max-width:92vw;font-size:clamp(22px,2.6vw,48px);padding:.6em 1.1em;gap:1em;border-radius:32px;animation-name:creix-tj}.avtj.gran>.tj{font-size:2.8em}.avtj.gran b{margin-bottom:.15em}
+@keyframes cau-tj{from{transform:translate(-50%,-140%)}}@keyframes creix-tj{from{transform:translate(-50%,60%) scale(.3) rotate(-12deg);opacity:0}}
+@media(max-width:560px){.tjf{grid-template-columns:1fr auto}.tjl{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.avtj{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <div id="app"><div id="gran"></div></div>
@@ -376,6 +391,11 @@ const app=$('#gran');
 
 const rellotge=ms=>{const n=Math.max(0,Math.ceil(ms/1000));return n>=60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):String(n)};
 
+// targetes: g groga, v vermella
+const TARG={g:'groga',v:'vermella'},targ=k=>`<i class="tj ${k}" role="img" aria-label="Targeta ${TARG[k]}"></i>`,targs=l=>l.length?`<span class="tjs">${l.map(([,k])=>targ(k)).join('')}</span>`:'';
+const punts_=n=>`${fmt(n)} ${n===1?'punt':'punts'}`;
+const avisTarg=(k,nom,v,cls='')=>{$$('.avtj').forEach(e=>e.remove());const e=document.createElement('div');e.className='avtj '+k+' '+cls;e.setAttribute('role','alert');e.innerHTML=`${targ(k)}<div><b>Targeta ${TARG[k]}!</b><span>${esc(nom)}${v?`: −${punts_(v)}`:''}</span></div>`;document.body.append(e);setTimeout(()=>e.remove(),5500)};
+
 /* ---------- comparar respostes ---------- */
 const ARTS=new Set('el la els les en na es sa ses s so un una uns unes los las lo l n d de del dels the i y and'.split(' '));
 const net=s=>{const t=String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/l[·.]l/g,'ll').replace(/(\d)[.,](?=\d)/g,'$1p').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -407,6 +427,7 @@ function mobil(codi){
     if(jo.E!==p.E){if(jo.E){jo.ans={};jo.t=null}jo.E=p.E;desa();vista=''}
     const id=p.g+'.'+p.r,f=Date.now()+(p.rest||0);if(id!==fiId){fiId=id;fi=f}else fi=Math.min(fi,f);
     E=p;
+    if(meu()){const l=p.tg?.[jo.t]||[],k=p.E+'.'+jo.t;if(jo.tk===k)for(const [id,c] of l)if(!jo.tv.includes(id)){avisTarg(c,E.eq[jo.t],p.tv[c]);navigator.vibrate?.([200,100,200])}const v=l.map(x=>x[0]);if(jo.tk!==k||String(jo.tv)!==String(v)){jo.tk=k;jo.tv=v;desa()}}
     if(jo.t!=null&&p.dev[jo.t]&&p.dev[jo.t]!==jo.dev&&abans?.dev[jo.t]===jo.dev){avis='Un altre mòbil ha agafat aquest equip.';jo.t=null;desa()}
     if(meu()){
       // en canviar de pregunta o acabar el temps, s'envia tot sol el que hi hagi escrit
@@ -418,16 +439,17 @@ function mobil(codi){
   }
   const recull=()=>{const b=$('#full')?.dataset.b;if(b==null)return;$$('#full input').forEach(i=>{const q=+i.dataset.q;if((A(b).x[q]||'')!==i.value){A(b).x[q]=i.value;brut=+b}})};
   const cap=()=>`<div class="roba" aria-hidden="true"></div>`;
-  const peu=()=>meu()?`<div class="baix"><span>${esc(E.eq[jo.t])}</span><button class="b3" id="canvi" style="min-height:0;padding:0">Canvia d'equip</button></div>`:'';
+  const peu=()=>meu()?`<div class="baix"><span>${esc(E.eq[jo.t])} ${targs(E.tg?.[jo.t]||[])}</span><button class="b3" id="canvi" style="min-height:0;padding:0">Canvia d'equip</button></div>`:'';
   const espera=(cara,t,s,mes='')=>`${cap()}<div class="cos c">${mascota(cara)}<h2>${t}</h2><p>${s}</p>${mes}</div>${peu()}`;
   function pinta(){
     if(!E){if(vista!=='c'){vista='c';app.innerHTML=espera('hola','Ens connectam…','Si tarda, demana als organitzadors que tenguin el panell obert.')}return}
     let v;
     if(!meu())v='tria'+JSON.stringify([E.eq,E.dev,canviar,avis,jo.t]);
-    else if(E.scr==='punts'||E.scr==='final')v='p'+JSON.stringify([E.pts,E.scr,E.eq]);
+    else if(E.scr==='punts'||E.scr==='final')v='p'+JSON.stringify([E.pts,E.scr,E.eq,E.tg]);
     else if(E.b==null)v='sala'+E.eq[jo.t];
     else if(E.o)v='b'+E.b+'.'+E.g+'.'+jo.t+(jo.ans[E.b]?.f===E.g?'f':'');
     else v='t'+E.b+E.fe+E.eq[jo.t];
+    if(v[0]!=='b'||v.endsWith('f'))v+='|'+(E.tg?.[jo.t]||[]).map(x=>x[0]);
     if(v===vista)return marca();
     const teclat=document.activeElement?.matches?.('#full input');recull();vista=v;
     if(!meu()){
@@ -438,7 +460,7 @@ function mobil(codi){
       return;
     }
     if(E.scr==='punts'||E.scr==='final'){const o=E.pts.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]);
-      app.innerHTML=espera(E.scr==='final'?'festa':'hola',E.scr==='final'?'Molts d\'anys!':'Com anam?','',`<ul class="meus">${o.map(([p,i])=>`<li${i===jo.t?' style="background:#ffd45c;color:#3a2a00"':''}><span>${esc(E.eq[i])}</span><span>${fmt(p)}</span></li>`).join('')}</ul>`)}
+      app.innerHTML=espera(E.scr==='final'?'festa':'hola',E.scr==='final'?'Molts d\'anys!':'Com anam?','',`<ul class="meus">${o.map(([p,i])=>`<li${i===jo.t?' style="background:#ffd45c;color:#3a2a00"':''}><span>${esc(E.eq[i])} ${targs(E.tg?.[i]||[])}</span><span>${fmt(p)}</span></li>`).join('')}</ul>`)}
     else if(E.b==null)app.innerHTML=espera('hola','Ja hi sou!','Mirau la pantalla gran: les preguntes sortiran aquí quan comencem.');
     else if(!E.o)app.innerHTML=espera('pensa',E.fe?'Ronda acabada':'Mirau la pantalla',E.fe?'Les vostres respostes ja són entregades.':'Les preguntes sortiran aquí d\'una en una quan comenci la ronda.');
     else{
@@ -512,7 +534,7 @@ async function node(clau,rol,enCanvi,enOrdre){
   function publica(){
     const viu=viu_(),B=viu.b!=null?DADES.blocs[viu.b]:null,scr=g('scr','sala'),n=N.eq().length,ack={},tot={},dev={};
     for(let t=0;t<n;t++){dev[t]=g('dev.'+t)||null;ack[t]=M[`a.${t}.${viu.b}`]?.[1]||0;tot[t]=0;for(const b in DADES.blocs)tot[t]=Math.max(tot[t],M[`a.${t}.${b}`]?.[1]||0)}
-    pub.envia({k:'st',E,L,b:viu.b,o:viu.o,i:viu.i,g:viu.g,r:viu.r,ms:viu.ms,pau:viu.pau?1:0,rest:resta(),fe:viu.b!=null&&g('fe.'+viu.b)?1:0,lk:B?!!g('s.'+viu.b):false,lks:DADES.blocs.map((_,b)=>b).filter(b=>g('s.'+b)),scr,eq:N.eq(),dev,ack,tot,pts:scr==='punts'||scr==='final'?N.eq().map((_,t)=>N.punts(t).n):null,
+    pub.envia({k:'st',E,L,b:viu.b,o:viu.o,i:viu.i,g:viu.g,r:viu.r,ms:viu.ms,pau:viu.pau?1:0,rest:resta(),fe:viu.b!=null&&g('fe.'+viu.b)?1:0,lk:B?!!g('s.'+viu.b):false,tg:N.eq().map((_,t)=>N.tg(t)),tv:N.tv(),lks:DADES.blocs.map((_,b)=>b).filter(b=>g('s.'+b)),scr,eq:N.eq(),dev,ack,tot,pts:scr==='punts'||scr==='final'?N.eq().map((_,t)=>N.punts(t).n):null,
       blk:B?{cat:B.cat,t:B.t,tipus:B.tipus,n:B.q.length,q:viu.o?(q=>({l:q.l,p:q.p,o:q.o}))(B.q[viu.i]):null}:null});
   }
   // Passa a la següent en acabar el temps, o abans si tots els equips amb mòbil ja han enviat.
@@ -536,9 +558,12 @@ get viu(){return okA&&okO},veu:()=>Object.values(veu).filter(x=>Date.now()-x.t<1
     quants(n){const e=N.eq(),v=g('eqr',[]),tots=NOMS.map((x,i)=>e[i]??v[i]??x);posa({eq:tots.slice(0,n),eqr:tots})},resp:(t,b,q)=>(g(`a.${t}.${b}`)?.x[q]||'').trim(),
     // null = per validar; sense resposta val zero tota sola
     val(t,b,q){const x=N.resp(t,b,q);if(!x)return 0;const v=g(`v.${t}.${b}.${q}`);return v&&v.x===x?v.v:null},
-    punts(t){const w=[0,0,0,0,0,0],m=[0,0,0,0,0,0];let n=g('x.'+t,0),p=0;DADES.blocs.forEach((B,b)=>B.q.forEach((_,q)=>{if(g(`n.${b}.${q}`))return;m[B.cat]++;const v=N.val(t,b,q);if(v===null)p++;else{n+=v;w[B.cat]+=v}}));return {n,p,w:w.map((x,i)=>m[i]?x/m[i]:0)}},
+    punts(t){const w=[0,0,0,0,0,0],m=[0,0,0,0,0,0];let n=g('x.'+t,0)-N.tg(t).reduce((a,[,k])=>a+N.tv()[k],0),p=0;DADES.blocs.forEach((B,b)=>B.q.forEach((_,q)=>{if(g(`n.${b}.${q}`))return;m[B.cat]++;const v=N.val(t,b,q);if(v===null)p++;else{n+=v;w[B.cat]+=v}}));return {n,p,w:w.map((x,i)=>m[i]?x/m[i]:0)}},
     pend(b){const B=DADES.blocs[b];let n=0;N.eq().forEach((_,t)=>B.q.forEach((_,q)=>{if(!g(`n.${b}.${q}`)&&!N.escriu(t,b,q)&&N.val(t,b,q)===null)n++}));return n},
-    nova(){const eq=N.eq(),dev={};eq.forEach((_,t)=>{if(g('dev.'+t))dev['dev.'+t]=g('dev.'+t)});E=Math.max(E+1,Date.now());M={};L=0;posa({eq,...dev})}};
+    // cada targeta té la seva entrada (tg.equip.id), i així dues tretes alhora no es trepitgen
+    tg:t=>Object.keys(M).filter(k=>k.startsWith(`tg.${t}.`)&&M[k][0]).sort((a,b)=>M[a][1]-M[b][1]||(a<b?-1:1)).map(k=>[k,M[k][0]]),
+    tv:()=>g('tgv',{g:1,v:3}),
+    nova(){const eq=N.eq(),dev={tgv:N.tv()};eq.forEach((_,t)=>{if(g('dev.'+t))dev['dev.'+t]=g('dev.'+t)});E=Math.max(E+1,Date.now());M={};L=0;posa({eq,...dev})}};
   return N;
 }
 let DADES;
@@ -570,6 +595,8 @@ async function panell(clau){
   const tic=()=>{const e=$('[data-rel]',cos);if(e)e.textContent=N.viva().pau?'En pausa':rellotge(N.resta())};setInterval(()=>N&&tic(),200);
   const btn=(a,t,{fort,on,no}={})=>`<button data-id="${a}" data-a="${a}" class="${fort?'fort':''}"${on!=null?` aria-pressed="${on}"`:''}${no?' disabled':''}>${t}</button>`;
   const quants=()=>`<section class="tar"><h2>Quants d'equips sou?</h2><div class="bts">${[2,3,4,5,6].map(n=>btn('eq.'+n,n,{on:N.eq().length===n})).join('')}</div></section>`;
+  const targetes=()=>{const v=N.tv();return `<section class="tar"><h2>Targetes</h2>${N.eq().map((n,t)=>{const l=N.tg(t);return `<div class="tjf"><b>${esc(n)}</b><span class="tjl">${l.map(([id,k])=>`<button data-id="${id}" data-tjx="${id}" aria-label="Lleva la targeta ${TARG[k]} a ${esc(n)}">${targ(k)}</button>`).join('')}</span><span class="tjb">${['g','v'].map(k=>`<button data-id="tj${k}${t}" data-tj="${t}.${k}" aria-label="Targeta ${TARG[k]} per a ${esc(n)}">+ ${targ(k)}</button>`).join('')}</span></div>`}).join('')}
+    <div class="bts">${['g','v'].map(k=>`<label class="seg">${targ(k)} lleva<select data-id="tv${k}" data-tv="${k}" aria-label="Punts que lleva la ${TARG[k]}">${[...new Set([0,.5,1,2,3,4,5,10,v[k]])].sort((a,b)=>a-b).map(x=>`<option value="${x}"${x===v[k]?' selected':''}>${x?punts_(x):'cap punt'}</option>`).join('')}</select></label>`).join('')}</div>${N.eq().some((_,t)=>N.tg(t).length)?'<p>Si t\'has equivocat, toca la targeta que ha sortit al costat del nom i es lleva.</p>':''}</section>`};
   function directe(viu,scr,altres){
     const b=viu.b,gr=altres.some(x=>x.rol==='g');let h='';
     h+=`<section class="tar"><div class="bts"><a href="${base()}#g=${clau}" target="_blank" rel="noopener">Obre la pantalla gran</a><span>${gr?'🟢 La pantalla gran hi és':'La pantalla gran no està oberta'}</span></div></section>`;
@@ -582,6 +609,7 @@ async function panell(clau){
       <div class="bts">${btn('obre',fe?'Repeteix la ronda':'Comença la ronda',{fort:!fe&&!s,no:!!s})}${btn('sol',s&&scr==='sol'?'Amaga les solucions':'Mostra les solucions',{no:!fe&&!s,on:scr==='sol'})}${btn('punts','Mostra la puntuació',{on:scr==='punts'})}${b+1<B().length?btn('seg','Següent ronda',{fort:!!fe||!!s}):btn('final','Final',{fort:!!fe})}</div>
       ${confirma==='sol'?`<div class="bts"><b>En mostrar-les, els equips ja no podran canviar res.</b>${btn('solsi','Mostra-les',{fort:1})}${btn('cno','Encara no')}</div>`:''}
       ${au&&(fe||s)?`<div class="bts">${X.q.map((q,i)=>btn('au.'+i,'▶ '+q.l+'. '+esc(q.r))).join('')}${btn('au.stop','■ Atura')}</div><p>Per tornar-les a escoltar a la pantalla gran.</p>`:''}`}</section>`}
+    if(b!=null)h+=targetes();
     h+=`<section class="blocs"><h2>Rondes</h2>${B().map((x,i)=>{const f=FALTA(i);return `<button data-id="b${i}" data-bloc="${i}" class="${i===b?'viu':''}">${tag(i+1,x.cat)}<span>${esc(nom(i))}</span><small>${i===b&&viu.o?'En marxa':f?`${f} per validar`:N.g('fe.'+i)||N.g('s.'+i)?'Feta ✓':`${x.q.length} preguntes`}</small></button>`}).join('')}</section>
     <section class="tar"><h3>Pantalla gran</h3><div class="bts">${btn('sala','QR i equips',{on:scr==='sala'})}${b!=null?btn('bloc','Preguntes',{on:scr==='bloc'}):''}${btn('punts','Puntuació',{on:scr==='punts'})}${btn('final','Final',{on:scr==='final'})}</div></section>`;
     return h}
@@ -599,8 +627,8 @@ async function panell(clau){
     return h}
   function equips(viu,scr,altres){
     const q=qrcode(0,'M');q.addData(url());q.make();
-    return `<section class="tar"><h2>Punts</h2>${N.eq().map((n,t)=>{const p=N.punts(t);return `<div class="pt">${ensaimada(p.w)}<div><b>${esc(n)}: ${fmt(p.n)}</b><small>${p.p?`${p.p} per validar`:'tot validat'}${N.g('x.'+t,0)?` · ajust ${N.g('x.'+t)>0?'+':''}${fmt(N.g('x.'+t))}`:''}</small></div><div class="x"><button data-id="m${t}" data-x="${t}.-1" aria-label="Lleva un punt a ${esc(n)}">−1</button><button data-id="p${t}" data-x="${t}.1" aria-label="Dona un punt a ${esc(n)}">+1</button></div></div>`}).join('')}</section>
-    ${quants()}<section class="tar"><h2>Noms dels equips</h2>${N.eq().map((n,t)=>`<label>${N.g('dev.'+t)?'🟢 Té mòbil':'⚪ Sense mòbil'}<input type="text" maxlength="24" data-id="nom${t}" data-nom="${t}" value="${esc(n)}"></label>`).join('')}</section>
+    return `<section class="tar"><h2>Punts</h2>${N.eq().map((n,t)=>{const p=N.punts(t);return `<div class="pt">${ensaimada(p.w)}<div><b>${esc(n)}: ${fmt(p.n)}</b><small>${p.p?`${p.p} per validar`:'tot validat'}${N.g('x.'+t,0)?` · ajust ${N.g('x.'+t)>0?'+':''}${fmt(N.g('x.'+t))}`:''}${N.tg(t).length?` · targetes −${fmt(N.tg(t).reduce((a,[,k])=>a+N.tv()[k],0))}`:''}</small></div><div class="x"><button data-id="m${t}" data-x="${t}.-1" aria-label="Lleva un punt a ${esc(n)}">−1</button><button data-id="p${t}" data-x="${t}.1" aria-label="Dona un punt a ${esc(n)}">+1</button></div></div>`}).join('')}</section>
+    ${targetes()}${quants()}<section class="tar"><h2>Noms dels equips</h2>${N.eq().map((n,t)=>`<label>${N.g('dev.'+t)?'🟢 Té mòbil':'⚪ Sense mòbil'}<input type="text" maxlength="24" data-id="nom${t}" data-nom="${t}" value="${esc(n)}"></label>`).join('')}</section>
     <section class="tar"><h2>Enllaç per als equips</h2><div class="qr">${q.createSvgTag({cellSize:6,margin:2,scalable:true})}</div><p style="overflow-wrap:anywhere"><b>${url()}</b></p><div class="bts">${btn('copia','Copia l\'enllaç dels equips')}${btn('copiao','Copia l\'enllaç privat dels organitzadors')}</div><p>L'enllaç privat du les respostes: passa'l només a l'altre organitzador.</p></section>
     <section class="tar"><h2>Començar de nou</h2><p>Esborra totes les respostes i els punts. Els noms dels equips es queden.</p><div class="bts">${confirma==='nova'?btn('novasi','Sí, esborra-ho tot',{fort:1})+btn('cno','No'):btn('nova','Comença de nou')}</div></section>
     <p>${altres.filter(x=>x.rol==='o').length?'🟢 L\'altre organitzador també hi és.':'Ara només hi ets tu.'}</p>`}
@@ -609,6 +637,9 @@ async function panell(clau){
     $$('[data-bloc]',cos).forEach(x=>x.onclick=()=>{posaBloc(+x.dataset.bloc);scrollTo(0,0)});
     $$('[data-v]',cos).forEach(x=>x.onclick=()=>{const [t,q,...r]=x.dataset.v.split('.'),v=+r.join('.'),k=`v.${t}.${vb}.${q}`,ja=N.val(+t,vb,+q)===v;N.posa({[k]:ja?null:{v,x:N.resp(+t,vb,+q)}})});
     $$('[data-nul]',cos).forEach(x=>x.onclick=()=>{const k=`n.${vb}.${x.dataset.nul}`;N.posa({[k]:N.g(k)?0:1})});
+    $$('[data-tj]',cos).forEach(x=>x.onclick=()=>{const [t,k]=x.dataset.tj.split('.');N.posa({[`tg.${t}.${hex(crypto.getRandomValues(new Uint8Array(4)))}`]:k})});
+    $$('[data-tjx]',cos).forEach(x=>x.onclick=()=>N.posa({[x.dataset.tjx]:0}));
+    $$('[data-tv]',cos).forEach(x=>x.onchange=()=>{const v=+x.value;x.blur();N.posa({tgv:{...N.tv(),[x.dataset.tv]:v}})});
     $$('[data-x]',cos).forEach(x=>x.onclick=()=>{const [t,d]=x.dataset.x.split('.');N.posa({['x.'+t]:N.g('x.'+t,0)+ +d})});
     $$('[data-nom]',cos).forEach(x=>x.onchange=()=>{const e=[...N.eq()];e[+x.dataset.nom]=x.value.trim()||NOMS[+x.dataset.nom];N.posa({eq:e})});
     const sg=$('[data-seg]',cos);if(sg)sg.onchange=()=>{const v=+sg.value;sg.blur();N.posa({['seg.'+N.viva().b]:v})};
@@ -640,17 +671,19 @@ async function panell(clau){
 /* ---------- pantalla gran ---------- */
 async function pantalla(clau){
   document.body.className='';app.className='gr';let vist='',so_=null,sonant=null;
-  let mut=true,toc='';
+  let mut=true,toc='',vistes=null;
   const para=()=>{so_?.pause();so_=null;sonant=null};
   const sona=(b,q)=>{para();const x=DADES.blocs[b]?.q[q];if(!x?.au||mut)return;const a=so_=new Audio(x.au);sonant=b+'.'+q;a.onended=()=>{if(so_===a){sonant=null;pinta()}};a.play().catch(()=>{})};
   // l'àudio de cada pregunta comença tot sol, i s'atura si hi ha pausa o en passar a la següent
   const musica=v=>{const k=v.o?v.b+'.'+v.i+'.'+v.g:'';if(mut)return;if(k!==toc){const ab=toc;toc=k;if(k)sona(v.b,v.i);else if(ab)para()}else if(k&&so_&&sonant){if(v.pau)so_.pause();else if(so_.paused&&!so_.ended)so_.play().catch(()=>{})}};
   const N=await node(clau,'g',()=>pinta(),p=>{sona(p.b,p.q);pinta()});
   const url=base()+'#'+N.codi;
-  const peuEq=b=>`<div class="gpeu">${N.eq().map((n,t)=>{const f=N.g(`a.${t}.${b}`)?.f===N.viva().g;return `<span class="${f?'si':''}">${esc(n)}${f?' ✓':''}</span>`}).join('')}</div>`;
+  const peuEq=b=>`<div class="gpeu">${N.eq().map((n,t)=>{const f=N.g(`a.${t}.${b}`)?.f===N.viva().g;return `<span class="${f?'si':''}">${esc(n)}${f?' ✓':''}${targs(N.tg(t))}</span>`}).join('')}</div>`;
   function pinta(){
     if(!N)return;
-    const viu=N.viva();musica(viu);let scr=N.g('scr','sala'),h;if((scr==='bloc'||scr==='sol')&&viu.b==null)scr='sala';
+    const viu=N.viva();musica(viu);
+    const tot=N.eq().flatMap((e,t)=>N.tg(t).map(([id,k])=>[id,k,e]));if(vistes&&!mut)for(const [id,k,e] of tot)if(!vistes.has(id))avisTarg(k,e,N.tv()[k],'gran');vistes=new Set(tot.map(x=>x[0]));
+    let scr=N.g('scr','sala'),h;if((scr==='bloc'||scr==='sol')&&viu.b==null)scr='sala';
     if(scr==='sala'){const q=qrcode(0,'M');q.addData(url);q.make();
       h=`<main style="justify-content:center"><div class="sala"><div class="qr">${q.createSvgTag({cellSize:8,margin:1,scalable:true})}<p class="codi">${N.codi}</p><p class="url">${esc(url.replace(/^https?:\/\//,''))}</p></div><div>${parla('hola','Un mòbil per equip: escanejau el codi!')}<h2>Trivial High Many High</h2><div class="equips" style="grid-template-columns:1fr 1fr">${N.eq().map((n,t)=>`<div><b>${esc(n)}</b>${N.g('dev.'+t)?'Ja hi és ✓':'Esperant el mòbil…'}</div>`).join('')}</div></div></div></main>`}
     else if(scr==='bloc'){
@@ -673,7 +706,7 @@ async function pantalla(clau){
       h=`<main><div class="gcap">${catEt(B.cat)}<h2>Solucions</h2></div>${g}</main>`}
     else{
       const P=N.eq().map((e,t)=>({e,t,...N.punts(t)})).sort((a,b)=>b.n-a.n),pe=P.reduce((a,p)=>a+p.p,0),F=scr==='final',mx=P[0]?.n,gu=P.filter(p=>p.n===mx);
-      h=`${F?confeti():''}<main><div class="gcap"><h2>${F?(gu.length>1?'Empat entre '+gu.map(g=>esc(g.e)).join(' i '):'Guanya '+esc(gu[0].e)+'!'):'Com anam?'}</h2>${pe?`<span>Falten ${pe} respostes per validar</span>`:''}</div>${F?parla('festa','Molts d\'anys a tots!'):''}<div class="gp" style="--n:${P.length}">${P.map(p=>`<div>${ensaimada(p.w)}<h3>${esc(p.e)}</h3><p class="n">${fmt(p.n)}</p></div>`).join('')}</div><div class="lleg">${CATS.map((_,c)=>catEt(c)).join('')}</div></main>`}
+      h=`${F?confeti():''}<main><div class="gcap"><h2>${F?(gu.length>1?'Empat entre '+gu.map(g=>esc(g.e)).join(' i '):'Guanya '+esc(gu[0].e)+'!'):'Com anam?'}</h2>${pe?`<span>Falten ${pe} respostes per validar</span>`:''}</div>${F?parla('festa','Molts d\'anys a tots!'):''}<div class="gp" style="--n:${P.length}">${P.map(p=>`<div>${ensaimada(p.w)}<h3>${esc(p.e)}</h3><p class="n">${fmt(p.n)}</p>${targs(N.tg(p.t))}</div>`).join('')}</div><div class="lleg">${CATS.map((_,c)=>catEt(c)).join('')}</div></main>`}
     if(!N.viu)h='<p class="avis">Sense connexió. Ho tornam a provar…</p>'+h;
     const k=h.replace(/<div class="confeti[\s\S]*?<\/div>/,'');if(k!==vist){vist=k;app.innerHTML=h}tic();
   }
