@@ -286,6 +286,7 @@ body.pan{background:#eef3fa;color:var(--tinta)}
 .una.foto{position:relative;background:var(--fosc);padding:0;overflow:hidden}.una.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .una.emo{font-size:min(15vw,34vh);letter-spacing:.06em;line-height:1.1;white-space:nowrap}
 .una.aud{font-size:clamp(34px,5vw,90px)}.una.aud span{font-size:2.6em;line-height:1}.una.aud.toca{background:#ffd45c}
+[data-a^="eq."]{min-width:56px;justify-content:center;font-size:20px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 <div id="app"><div id="gran"></div></div>
@@ -363,7 +364,7 @@ function busMobil(codi,rep){
 // Tres pàgines en una: #CODI = mòbil d'un equip · #o=CLAU = organitzadors · #g=CLAU = pantalla gran.
 // Les preguntes i les respostes són a dades.bin, xifrades: només s'obren amb la clau de l'enllaç privat.
 // Tot va pel canal en directe de Supabase (Realtime Broadcast). No es guarda res a cap taula.
-const NOMS=['Equip 1','Equip 2','Equip 3','Equip 4'], ROM='I II III IV V VI VII VIII IX X XI XII'.split(' ');
+const NOMS=['Equip 1','Equip 2','Equip 3','Equip 4','Equip 5','Equip 6'], NEQ=4, ROM='I II III IV V VI VII VIII IX X XI XII'.split(' ');
 const te=new TextEncoder(), hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(s)));
 const codiDe=async k=>[...(await sha('codi:'+k))].slice(0,5).map(b=>'BCDFGHJKLMNPRSTVXZ'[b%18]).join('');
@@ -530,7 +531,9 @@ async function node(clau,rol,enCanvi,enOrdre){
     segueix(mes=0){const v=viu_();if(!v.o)return;const m=(v.pau||resta())+mes;posa(v.pau&&mes?{viu:{...v,pau:m,ms:Math.max(v.ms,m)}}:{viu:{...v,pau:0,r:v.r+1,ms:m},scr:'bloc'})},
     escriu(t,b,q){const v=viu_();return v.o&&v.b===b&&v.i===q&&g(`a.${t}.${b}`)?.f!==v.g},
 get viu(){return okA&&okO},veu:()=>Object.values(veu).filter(x=>Date.now()-x.t<13000),au:(b,q,on)=>org.envia({k:'au',b,q,on}),
-    eq:()=>g('eq',NOMS),resp:(t,b,q)=>(g(`a.${t}.${b}`)?.x[q]||'').trim(),
+    eq:()=>g('eq')||NOMS.slice(0,NEQ),
+    // en llevar un equip se'n guarden el nom, el mòbil i les respostes, per si el tornen a posar
+    quants(n){const e=N.eq(),v=g('eqr',[]),tots=NOMS.map((x,i)=>e[i]??v[i]??x);posa({eq:tots.slice(0,n),eqr:tots})},resp:(t,b,q)=>(g(`a.${t}.${b}`)?.x[q]||'').trim(),
     // null = per validar; sense resposta val zero tota sola
     val(t,b,q){const x=N.resp(t,b,q);if(!x)return 0;const v=g(`v.${t}.${b}.${q}`);return v&&v.x===x?v.v:null},
     punts(t){const w=[0,0,0,0,0,0],m=[0,0,0,0,0,0];let n=g('x.'+t,0),p=0;DADES.blocs.forEach((B,b)=>B.q.forEach((_,q)=>{if(g(`n.${b}.${q}`))return;m[B.cat]++;const v=N.val(t,b,q);if(v===null)p++;else{n+=v;w[B.cat]+=v}}));return {n,p,w:w.map((x,i)=>m[i]?x/m[i]:0)}},
@@ -566,9 +569,11 @@ async function panell(clau){
   }
   const tic=()=>{const e=$('[data-rel]',cos);if(e)e.textContent=N.viva().pau?'En pausa':rellotge(N.resta())};setInterval(()=>N&&tic(),200);
   const btn=(a,t,{fort,on,no}={})=>`<button data-id="${a}" data-a="${a}" class="${fort?'fort':''}"${on!=null?` aria-pressed="${on}"`:''}${no?' disabled':''}>${t}</button>`;
+  const quants=()=>`<section class="tar"><h2>Quants d'equips sou?</h2><div class="bts">${[2,3,4,5,6].map(n=>btn('eq.'+n,n,{on:N.eq().length===n})).join('')}</div></section>`;
   function directe(viu,scr,altres){
     const b=viu.b,gr=altres.some(x=>x.rol==='g');let h='';
     h+=`<section class="tar"><div class="bts"><a href="${base()}#g=${clau}" target="_blank" rel="noopener">Obre la pantalla gran</a><span>${gr?'🟢 La pantalla gran hi és':'La pantalla gran no està oberta'}</span></div></section>`;
+    if(b==null)h+=quants();
     if(b!=null){const s=N.g('s.'+b),X=B()[b],q=viu.o?X.q[viu.i]:null,fe=N.g('fe.'+b),au=X.tipus==='audio',ul=viu.i+1>=X.q.length;
       h+=`<section class="tar"><h2>${esc(nom(b))}</h2>${q?`<div class="ara">${q.img?`<img src="${q.img}" alt="">`:''}<div><small>Pregunta ${viu.i+1} de ${X.q.length}</small><p>${esc(q.p||(au?'Àudio':'Foto'))}</p><b>${esc(q.r)}</b></div><span class="rel" data-rel role="timer"></span></div><p>Han enviat ${enviats()} de ${N.eq().length} equips. Passa tota sola quan s'acaba el temps o quan tots han enviat.</p>
       <div class="bts">${viu.pau?btn('segueix','Continua',{fort:1}):btn('pausa','Pausa')}${btn('mes','+10 segons')}${au?btn('au.'+viu.i,'Torna-la a posar',{no:!!viu.pau}):''}${btn('ant','Anterior',{no:!viu.i})}${btn('salta',ul?'Acaba la ronda':'Passa a la següent')}${btn('punts','Atura i mostra la puntuació',{on:scr==='punts'})}</div>`
@@ -595,7 +600,7 @@ async function panell(clau){
   function equips(viu,scr,altres){
     const q=qrcode(0,'M');q.addData(url());q.make();
     return `<section class="tar"><h2>Punts</h2>${N.eq().map((n,t)=>{const p=N.punts(t);return `<div class="pt">${ensaimada(p.w)}<div><b>${esc(n)}: ${fmt(p.n)}</b><small>${p.p?`${p.p} per validar`:'tot validat'}${N.g('x.'+t,0)?` · ajust ${N.g('x.'+t)>0?'+':''}${fmt(N.g('x.'+t))}`:''}</small></div><div class="x"><button data-id="m${t}" data-x="${t}.-1" aria-label="Lleva un punt a ${esc(n)}">−1</button><button data-id="p${t}" data-x="${t}.1" aria-label="Dona un punt a ${esc(n)}">+1</button></div></div>`}).join('')}</section>
-    <section class="tar"><h2>Noms dels equips</h2>${N.eq().map((n,t)=>`<label>${N.g('dev.'+t)?'🟢 Té mòbil':'⚪ Sense mòbil'}<input type="text" maxlength="24" data-id="nom${t}" data-nom="${t}" value="${esc(n)}"></label>`).join('')}</section>
+    ${quants()}<section class="tar"><h2>Noms dels equips</h2>${N.eq().map((n,t)=>`<label>${N.g('dev.'+t)?'🟢 Té mòbil':'⚪ Sense mòbil'}<input type="text" maxlength="24" data-id="nom${t}" data-nom="${t}" value="${esc(n)}"></label>`).join('')}</section>
     <section class="tar"><h2>Enllaç per als equips</h2><div class="qr">${q.createSvgTag({cellSize:6,margin:2,scalable:true})}</div><p style="overflow-wrap:anywhere"><b>${url()}</b></p><div class="bts">${btn('copia','Copia l\'enllaç dels equips')}${btn('copiao','Copia l\'enllaç privat dels organitzadors')}</div><p>L'enllaç privat du les respostes: passa'l només a l'altre organitzador.</p></section>
     <section class="tar"><h2>Començar de nou</h2><p>Esborra totes les respostes i els punts. Els noms dels equips es queden.</p><div class="bts">${confirma==='nova'?btn('novasi','Sí, esborra-ho tot',{fort:1})+btn('cno','No'):btn('nova','Comença de nou')}</div></section>
     <p>${altres.filter(x=>x.rol==='o').length?'🟢 L\'altre organitzador també hi és.':'Ara només hi ets tu.'}</p>`}
@@ -620,6 +625,7 @@ async function panell(clau){
       else if(a==='cno'){confirma='';pinta(true)}
       else if(a==='seg'){posaBloc(b+1);scrollTo(0,0)}
       else if(['sala','bloc','punts','final'].includes(a)){if(viu.o&&a==='bloc')N.segueix();else if(viu.o&&a!=='final')N.atura(a);else N.posa({scr:a,...(a==='final'?{viu:{b,o:0,g:viu.g}}:{})})}
+      else if(a.startsWith('eq.'))N.quants(+a.slice(3));
       else if(a.startsWith('au.'))N.au(b,a==='au.stop'?-1:+a.slice(3));
       else if(a==='filtre'){filtre=!filtre;cau.set('nit_filtre',filtre);pinta(true)}
       else if(a==='dona'){const o={},X=B()[vb];X.q.forEach((q,i)=>N.eq().forEach((_,t)=>{const r=N.resp(t,vb,i);if(!N.g(`n.${vb}.${i}`)&&N.val(t,vb,i)===null&&!N.escriu(t,vb,i)&&compara(r,q,X.tipus)===2)o[`v.${t}.${vb}.${i}`]={v:1,x:r}}));N.posa(o)}
